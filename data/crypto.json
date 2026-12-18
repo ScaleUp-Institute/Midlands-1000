@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "kdf": "PBKDF2-SHA256",
+ "iter": 600000,
+ "salt": "FddSFxxxjJU5PJHkC0R6Ig==",
+ "title": "Midlands 1000",
+ "checkText": "midlands-1000",
+ "check": "CMMcE2Z3+/u1fpaIKLd7r4oOqCjMocyPYDtpTVkaXUnFbR1iBlVofaw=",
+ "files": {
+  "data/companies.csv": "data/companies.csv.enc",
+  "data/midmarket.csv": "data/midmarket.csv.enc",
+  "data/largeSites.csv": "data/largeSites.csv.enc",
+  "data/mmSites.csv": "data/mmSites.csv.enc"
+ }
+}

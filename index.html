@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Midlands 1000</title>
+<link rel="stylesheet" href="css/styles.css?v=f65a15eb">
+</head>
+<body>
+
+<header class="hd">
+  <h1>Midlands 1000</h1>
+  <p class="note">Two cohorts, each read two ways. The <b>HQ</b> tabs put every company in one place,
+    the one its head office or registered address falls in. The <b>trading locations</b> tabs put it
+    in every Midlands authority it actually trades in, so a business with sites across the region is
+    counted in each of them. The scaling test behind both is applied to each company's own filed
+    accounts rather than taken from a supplied label, so every date traces back to a pair of
+    filings.</p>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Views">
+  <button class="tab on" id="tab-large" type="button" aria-selected="true">Large companies - HQ</button>
+  <button class="tab" id="tab-large-sites" type="button" aria-selected="false">Large - trading locations</button>
+  <button class="tab" id="tab-midmarket" type="button" aria-selected="false">Mid-market - HQ</button>
+  <button class="tab" id="tab-midmarket-sites" type="button" aria-selected="false">Mid-market - trading locations</button>
+</nav>
+
+<section id="large" class="tabsec">
+<h2 class="tabhead">Large companies: where they are based</h2>
+<p class="note"><b>Selection criterion:</b> more than 500 Midlands employees. <b>Selection method:</b> all companies - every company meeting the size test is included, with no further ranking or cut. Each company appears once, under the authority its own address falls in.</p>
+
+<p class="sub" data-read="" lang="en">Of <span data-draw="lgTotal3" data-source="lgTotal">-</span> distinct companies with 500 or more employees, <span data-draw="lgScaleups2" data-source="lgScaleups">-</span> clear the 20% a year scaleup test.</p>
+
+<section id="lg-headline" data-embeddable="">
+  <div class="cards">
+    <div class="card">
+      <div class="k">Companies in the list</div>
+      <div class="v" data-draw="lgTotal1" data-source="lgTotal">-</div>
+      <div class="s">each counted once</div>
+    </div>
+    <div class="card">
+      <div class="k">Scaleups (≥20%/yr)</div>
+      <div class="v accent" data-draw="lgScaleups" data-source="lgScaleups">-</div>
+      <div class="s">OECD test, measured from filed accounts</div>
+    </div>
+    <div class="card">
+      <div class="k">Scaling (10-20%/yr)</div>
+      <div class="v" data-draw="lgScaling" data-source="lgScaling">-</div>
+      <div class="s">the same test at 10% a year</div>
+    </div>
+    <div class="card">
+      <div class="k">Midlands employees (est.)</div>
+      <div class="v" data-draw="lgEstEmp" data-source="lgEstEmp">-</div>
+      <div class="s">summed across Midlands trading addresses</div>
+    </div>
+  </div>
+</section>
+
+<section id="lg-classification" class="block" data-embeddable="">
+  <h2>How every company classifies</h2>
+  <p class="lead">A blank scaling date is usually a finding, not a gap: those companies were measured and simply never reached 10% a year.</p>
+  <div class="chart dash-skeleton" data-draw="lgByClass" data-source="lgByClass"></div>
+</section>
+
+<section id="lg-groups" class="block">
+  <h2>Companies that share a corporate group</h2>
+  <p class="lead">Duplicate records have already been removed. What remains are groups whose listed companies each file their own turnover and headcount, so they are separate operations rather than one business counted twice. The fifteen largest are shown.</p>
+  <div class="tablewrap">
+    <table class="tbl" data-source="lgGroupRows" data-row-key="group_name">
+      <thead><tr>
+        <th data-field="group_name">Group</th>
+        <th data-field="group_size" class="num">In this list</th>
+        <th data-field="scaleups" class="num">Classed as scaleup</th>
+      </tr></thead>
+      <tbody data-draw="lgGroupRows"></tbody>
+    </table>
+  </div>
+  <p class="caveat"><span data-draw="lgGroupNote">-</span></p>
+</section>
+
+<section id="lg-list" class="block">
+  <h2>The full list</h2>
+  <p class="lead">All <span data-draw="lgTotal2" data-source="lgTotal">-</span> companies. Filter,
+    then sort by clicking a column heading. Hover the Midlands sites figure to see which local
+    authorities the sites are in.</p>
+  <div class="filters">
+    <div class="fgroup"><label for="lg-region">HQ region</label>
+      <select class="dash-select" id="lg-region" data-draw="lgfRegion" data-source="lgRegionOpts"></select></div>
+    <div class="fgroup"><label for="lg-county">County</label>
+      <select class="dash-select" id="lg-county" data-draw="lgfCounty" data-source="lgCountyOpts"></select></div>
+    <div class="fgroup"><label for="lg-la">Local authority</label>
+      <select class="dash-select" id="lg-la" data-draw="lgfLa" data-source="lgLaOpts"></select></div>
+    <div class="fgroup"><label for="lg-site">Has a site in</label>
+      <select class="dash-select" id="lg-site" data-draw="lgfSite" data-source="lgSiteOpts"></select></div>
+    <div class="fgroup"><label for="lg-same">HQ = operations</label>
+      <select class="dash-select" id="lg-same" data-draw="lgfSame" data-source="lgSameOpts"></select></div>
+    <div class="fgroup"><label for="lg-wmca">West Midlands CA</label>
+      <select class="dash-select" id="lg-wmca" data-draw="lgfWmca" data-source="lgWmcaOpts"></select></div>
+    <div class="fgroup"><label for="lg-emcca">East Midlands CA</label>
+      <select class="dash-select" id="lg-emcca" data-draw="lgfEmcca" data-source="lgEmccaOpts"></select></div>
+    <div class="fgroup"><label for="lg-class">Classification</label>
+      <select class="dash-select" id="lg-class" data-draw="lgfClass" data-source="lgClassOpts"></select></div>
+    <div class="fgroup"><label for="lg-up">Ultimate parent country</label>
+      <select class="dash-select" id="lg-up" data-draw="lgfUp" data-source="lgUpOpts"></select></div>
+    <div class="fgroup"><label for="lg-q">Search</label>
+      <input class="dash-input" id="lg-q" data-draw="lgSearch" type="search" placeholder="Company or group..."></div>
+    <button class="dash-btn" id="lg-reset" type="button">Reset</button>
+  </div>
+  <p class="count"><span data-draw="lgShown" data-source="lgFiltered">-</span></p>
+  <div class="tablewrap tall">
+    <table class="tbl" data-source="lgFiltered" data-row-key="chid">
+      <thead><tr>
+        <th data-field="company" data-lgsort="company">Company</th>
+        <th data-field="region" data-lgsort="region">HQ region</th>
+        <th data-field="county" data-lgsort="county">County</th>
+        <th data-field="local_authority" data-lgsort="local_authority">Local authority</th>
+        <th data-field="main_op_region" data-lgsort="main_op_region">Main operating region</th>
+        <th data-field="same_region" data-lgsort="same_region">HQ = operations</th>
+        <th data-field="mid_sites" data-lgsort="mid_sites" class="num">Midlands sites</th>
+        <th data-field="est_employees" data-lgsort="est_employees" class="num">Midlands employees (est.)</th>
+        <th data-field="est_turnover_m" data-lgsort="est_turnover_m" class="num">Midlands turnover £m (est.)</th>
+        <th data-field="wmca" data-lgsort="wmca">West Midlands CA</th>
+        <th data-field="emcca" data-lgsort="emcca">East Midlands CA</th>
+        <th data-field="classification" data-lgsort="classification">Classification</th>
+        <th data-field="scaling_year" data-lgsort="scaling_year" class="num">Last scaled</th>
+        <th data-field="qualified_on" data-lgsort="qualified_on">On</th>
+        <th data-field="employees" data-lgsort="employees" class="num">Employees (accounts)</th>
+        <th data-field="turnover_m" data-lgsort="turnover_m" class="num">Turnover £m (accounts)</th>
+        <th data-field="latest_fy" data-lgsort="latest_fy" class="num">Latest FY</th>
+        <th data-field="up_country" data-lgsort="up_country">Ultimate parent country</th>
+        <th data-field="group_name" data-lgsort="group_name">Group</th>
+      </tr></thead>
+      <tbody data-draw="lgRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<details class="block defs">
+  <summary>Definition</summary>
+  <p><b>Selection criterion:</b> more than 500 Midlands employees. <b>Selection method:</b> all
+    companies. There is no ranking or top slice - every company meeting the size test is here.</p>
+  <p>A company is a <b>scaleup</b> if, over a three-year window, it averaged at least 20% a year growth in turnover or headcount, having had at least 10 employees at the window start. <b>Scaling (10-20%)</b> is the same test at 10%. <em>Last scaled</em> is the most recent window the company cleared, recomputed from its own filed accounts rather than taken from a supplied label.</p>
+  <p>The headcount the selection used is the figure in the filed accounts, which covers the whole
+    company wherever it trades, not only its Midlands sites. <em>Employees (accounts)</em> is that
+    company-wide figure; <em>Midlands employees (est.)</em> is Datacity's estimate of the part that
+    sits in the Midlands.</p>
+</details>
+</section>
+
+<section id="large-sites" class="tabsec" hidden="">
+<h2 class="tabhead">Large companies: where they trade</h2>
+<p class="note">The same 1,059 large companies, placed in every Midlands local authority they trade in rather than only where they are based. Use this tab to answer “who operates in my area”; use the HQ tab to count companies without double-counting.</p>
+
+<p class="sub" data-read="" lang="en"><span data-draw="lsFirms2" data-source="lsStats">-</span> of the 1,059 large companies trade somewhere in the Midlands, across <span data-draw="lsPlaces2" data-source="lsStats">-</span> company-and-authority pairs.</p>
+
+<section id="ls-headline" data-embeddable="">
+  <div class="cards">
+    <div class="card">
+      <div class="k">Large companies trading here</div>
+      <div class="v accent" data-draw="lsFirms" data-source="lsStats">-</div>
+      <div class="s">counted once each, however many places they trade in</div>
+    </div>
+    <div class="card">
+      <div class="k">Trading locations</div>
+      <div class="v" data-draw="lsPlaces" data-source="lsStats">-</div>
+      <div class="s">company and local authority pairs</div>
+    </div>
+    <div class="card">
+      <div class="k">Midlands employees (est.)</div>
+      <div class="v" data-draw="lsEmp" data-source="lsStats">-</div>
+      <div class="s">summed across Midlands trading addresses</div>
+    </div>
+    <div class="card">
+      <div class="k">Midlands turnover £m (est.)</div>
+      <div class="v" data-draw="lsTurn" data-source="lsStats">-</div>
+      <div class="s">summed across Midlands trading addresses</div>
+    </div>
+  </div>
+</section>
+
+<section id="ls-chart" class="block" data-embeddable="">
+  <h2>Where these companies trade</h2>
+  <p class="lead">Local authorities ranked by how many of these companies have a trading address there. The fifteen busiest are shown; the table below covers all 65.</p>
+  <div class="chart dash-skeleton" data-draw="lsByLa" data-source="lsByLa"></div>
+</section>
+
+<section id="ls-list" class="block">
+  <h2>Every trading location</h2>
+  <p class="lead">One row per company and local authority. A company that trades in six authorities
+    appears six times, so filter by authority first and read the company count above the table.</p>
+  <div class="filters">
+    <div class="fgroup"><label for="ls-la">Local authority</label>
+      <select class="dash-select" id="ls-la" data-draw="lsfLa" data-source="lsLaOpts"></select></div>
+    <div class="fgroup"><label for="ls-region">Region</label>
+      <select class="dash-select" id="ls-region" data-draw="lsfRegion" data-source="lsRegionOpts"></select></div>
+    <div class="fgroup"><label for="ls-ca">Combined authority</label>
+      <select class="dash-select" id="ls-ca" data-draw="lsfCa" data-source="lsCaOpts"></select></div>
+    <div class="fgroup"><label for="ls-based">Based here</label>
+      <select class="dash-select" id="ls-based" data-draw="lsfBased" data-source="lsBasedOpts"></select></div>
+    <div class="fgroup"><label for="ls-class">Classification</label>
+      <select class="dash-select" id="ls-class" data-draw="lsfClass" data-source="lsClassOpts"></select></div>
+    <div class="fgroup"><label for="ls-up">Ultimate parent country</label>
+      <select class="dash-select" id="ls-up" data-draw="lsfUp" data-source="lsUpOpts"></select></div>
+    <div class="fgroup"><label for="ls-q">Search</label>
+      <input class="dash-input" id="ls-q" data-draw="lsSearch" type="search" placeholder="Company or group..."></div>
+    <button class="dash-btn" id="ls-reset" type="button">Reset</button>
+  </div>
+  <p class="count"><span data-draw="lsShown" data-source="lsFiltered">-</span></p>
+  <div class="tablewrap tall">
+    <table class="tbl" data-source="lsFiltered" data-row-key="rowkey">
+      <thead><tr>
+        <th data-field="company" data-lssort="company">Company</th>
+        <th data-field="la" data-lssort="la">Local authority</th>
+        <th data-field="site_region" data-lssort="site_region">Region</th>
+        <th data-field="ca" data-lssort="ca">Combined authority</th>
+        <th data-field="based_here" data-lssort="based_here">Based here</th>
+        <th data-field="sites" data-lssort="sites" class="num">Sites</th>
+        <th data-field="est_employees" data-lssort="est_employees" class="num">Employees here (est.)</th>
+        <th data-field="est_turnover_m" data-lssort="est_turnover_m" class="num">Turnover £m here (est.)</th>
+        <th data-field="classification" data-lssort="classification">Classification</th>
+        <th data-field="scaling_year" data-lssort="scaling_year" class="num">Last scaled</th>
+        <th data-field="employees" data-lssort="employees" class="num">Employees (accounts)</th>
+        <th data-field="turnover_m" data-lssort="turnover_m" class="num">Turnover £m (accounts)</th>
+        <th data-field="hq_la" data-lssort="hq_la">HQ local authority</th>
+        <th data-field="up_country" data-lssort="up_country">Ultimate parent country</th>
+        <th data-field="group_name" data-lssort="group_name">Group</th>
+      </tr></thead>
+      <tbody data-draw="lsRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<details class="block defs">
+  <summary>Definition</summary>
+  <p>One row is one company in one Midlands local authority. A company that trades in six
+    authorities has six rows, so the row count and the company count differ: the cards above give
+    both. <em>Sites</em> is how many separate addresses the company has in that authority, and
+    <em>Employees here</em> and <em>Turnover here</em> are Datacity's address-level estimates summed
+    across them. <em>Based here</em> says whether this authority is also the one the company's own
+    head office or registered address falls in.</p>
+  <p>504 of the 1,059 large companies trade somewhere in the West Midlands Combined Authority area and 429 in the East Midlands Combined Authority area. Both are well above the counts <em>based</em> in those areas, 283 and 220, which is the point of reading this tab alongside the HQ one.</p>
+  <p>The accounts columns repeat the company's whole-company filed figures on every one of its rows,
+    so summing them down the table double-counts. Sum the estimated columns instead. Only Midlands
+    authorities are listed; these companies trade elsewhere in the UK too.</p>
+</details>
+</section>
+
+<section id="midmarket" class="tabsec" hidden="">
+<h2 class="tabhead">Mid-market companies: where they are based</h2>
+<p class="note"><b>Selection criteria:</b> at least 10 employees <em>or</em> £10m turnover, and at most 500 employees. <b>Selection method:</b> a top slice, ranked on three-year average annual growth rate measured by employees, by turnover, or by both. Companies our test placed in <em>No qualifying growth</em> or <em>Insufficient data</em> have been removed.</p>
+
+<p class="sub" data-read="" lang="en">All <span data-draw="mmTotal3" data-source="mmTotal">-</span> mid-market companies carry a measured scaling date, and <span data-draw="mmScaleups2" data-source="mmScaleups">-</span> clear the 20% a year scaleup test.</p>
+
+<section id="mm-headline" data-embeddable="">
+  <div class="cards">
+    <div class="card">
+      <div class="k">Companies in the list</div>
+      <div class="v" data-draw="mmTotal1" data-source="mmTotal">-</div>
+      <div class="s">each counted once</div>
+    </div>
+    <div class="card">
+      <div class="k">Scaleups (≥20%/yr)</div>
+      <div class="v accent" data-draw="mmScaleups" data-source="mmScaleups">-</div>
+      <div class="s">OECD test, measured from filed accounts</div>
+    </div>
+    <div class="card">
+      <div class="k">Scaling (10-20%/yr)</div>
+      <div class="v" data-draw="mmScaling" data-source="mmScaling">-</div>
+      <div class="s">the same test at 10% a year</div>
+    </div>
+    <div class="card">
+      <div class="k">Midlands employees (est.)</div>
+      <div class="v" data-draw="mmEstEmp" data-source="mmEstEmp">-</div>
+      <div class="s">summed across Midlands trading addresses</div>
+    </div>
+  </div>
+</section>
+
+<section id="mm-classification" class="block" data-embeddable="">
+  <h2>How every company classifies</h2>
+  <p class="lead">Only two classifications remain on this tab: the no-growth and insufficient-data companies have been removed from the cohort.</p>
+  <div class="chart dash-skeleton" data-draw="mmByClass" data-source="mmByClass"></div>
+</section>
+
+<section id="mm-groups" class="block">
+  <h2>Companies that share a corporate group</h2>
+  <p class="lead">Duplicate records have already been removed. What remains are groups whose listed companies each file their own turnover and headcount. The fifteen largest are shown.</p>
+  <div class="tablewrap">
+    <table class="tbl" data-source="mmGroupRows" data-row-key="group_name">
+      <thead><tr>
+        <th data-field="group_name">Group</th>
+        <th data-field="group_size" class="num">In this list</th>
+        <th data-field="scaleups" class="num">Classed as scaleup</th>
+      </tr></thead>
+      <tbody data-draw="mmGroupRows"></tbody>
+    </table>
+  </div>
+  <p class="caveat"><span data-draw="mmGroupNote">-</span></p>
+</section>
+
+<section id="mm-list" class="block">
+  <h2>The full list</h2>
+  <p class="lead">All <span data-draw="mmTotal2" data-source="mmTotal">-</span> companies. Filter,
+    then sort by clicking a column heading. Hover the Midlands sites figure to see which local
+    authorities the sites are in.</p>
+  <div class="filters">
+    <div class="fgroup"><label for="mm-region">HQ region</label>
+      <select class="dash-select" id="mm-region" data-draw="mmfRegion" data-source="mmRegionOpts"></select></div>
+    <div class="fgroup"><label for="mm-county">County</label>
+      <select class="dash-select" id="mm-county" data-draw="mmfCounty" data-source="mmCountyOpts"></select></div>
+    <div class="fgroup"><label for="mm-la">Local authority</label>
+      <select class="dash-select" id="mm-la" data-draw="mmfLa" data-source="mmLaOpts"></select></div>
+    <div class="fgroup"><label for="mm-site">Has a site in</label>
+      <select class="dash-select" id="mm-site" data-draw="mmfSite" data-source="mmSiteOpts"></select></div>
+    <div class="fgroup"><label for="mm-same">HQ = operations</label>
+      <select class="dash-select" id="mm-same" data-draw="mmfSame" data-source="mmSameOpts"></select></div>
+    <div class="fgroup"><label for="mm-wmca">West Midlands CA</label>
+      <select class="dash-select" id="mm-wmca" data-draw="mmfWmca" data-source="mmWmcaOpts"></select></div>
+    <div class="fgroup"><label for="mm-emcca">East Midlands CA</label>
+      <select class="dash-select" id="mm-emcca" data-draw="mmfEmcca" data-source="mmEmccaOpts"></select></div>
+    <div class="fgroup"><label for="mm-class">Classification</label>
+      <select class="dash-select" id="mm-class" data-draw="mmfClass" data-source="mmClassOpts"></select></div>
+    <div class="fgroup"><label for="mm-up">Ultimate parent country</label>
+      <select class="dash-select" id="mm-up" data-draw="mmfUp" data-source="mmUpOpts"></select></div>
+    <div class="fgroup"><label for="mm-q">Search</label>
+      <input class="dash-input" id="mm-q" data-draw="mmSearch" type="search" placeholder="Company or group..."></div>
+    <button class="dash-btn" id="mm-reset" type="button">Reset</button>
+  </div>
+  <p class="count"><span data-draw="mmShown" data-source="mmFiltered">-</span></p>
+  <div class="tablewrap tall">
+    <table class="tbl" data-source="mmFiltered" data-row-key="chid">
+      <thead><tr>
+        <th data-field="company" data-mmsort="company">Company</th>
+        <th data-field="region" data-mmsort="region">HQ region</th>
+        <th data-field="county" data-mmsort="county">County</th>
+        <th data-field="local_authority" data-mmsort="local_authority">Local authority</th>
+        <th data-field="main_op_region" data-mmsort="main_op_region">Main operating region</th>
+        <th data-field="same_region" data-mmsort="same_region">HQ = operations</th>
+        <th data-field="mid_sites" data-mmsort="mid_sites" class="num">Midlands sites</th>
+        <th data-field="est_employees" data-mmsort="est_employees" class="num">Midlands employees (est.)</th>
+        <th data-field="est_turnover_m" data-mmsort="est_turnover_m" class="num">Midlands turnover £m (est.)</th>
+        <th data-field="wmca" data-mmsort="wmca">West Midlands CA</th>
+        <th data-field="emcca" data-mmsort="emcca">East Midlands CA</th>
+        <th data-field="classification" data-mmsort="classification">Classification</th>
+        <th data-field="scaling_year" data-mmsort="scaling_year" class="num">Last scaled</th>
+        <th data-field="qualified_on" data-mmsort="qualified_on">On</th>
+        <th data-field="employees" data-mmsort="employees" class="num">Employees (accounts)</th>
+        <th data-field="turnover_m" data-mmsort="turnover_m" class="num">Turnover £m (accounts)</th>
+        <th data-field="latest_fy" data-mmsort="latest_fy" class="num">Latest FY</th>
+        <th data-field="up_country" data-mmsort="up_country">Ultimate parent country</th>
+        <th data-field="group_name" data-mmsort="group_name">Group</th>
+      </tr></thead>
+      <tbody data-draw="mmRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<details class="block defs">
+  <summary>Definition</summary>
+  <p><b>Selection criteria:</b> a minimum of 10 employees <em>or</em> £10m turnover, and a maximum
+    of 500 employees. <b>Selection method:</b> a top slice, ranked on three-year average annual
+    growth rate measured by employees, by turnover, or by both. The source population is Beauhurst's
+    own scaling and scaleup list for the two combined authority areas, so unlike the 500+ list this
+    cohort had already been selected for growth before we measured it. Read the two cohorts
+    separately: the share clearing the test here is not comparable with the 500+ figure.</p>
+  <p>A company is a <b>scaleup</b> if, over a three-year window, it averaged at least 20% a year growth in turnover or headcount, having had at least 10 employees at the window start. <b>Scaling (10-20%)</b> is the same test at 10%. <em>Last scaled</em> is the most recent window the company cleared, recomputed from its own filed accounts rather than taken from a supplied label.</p>
+  <p>Companies our test placed in <em>No qualifying growth</em> or <em>Insufficient data</em> have
+    been removed, taking the cohort from 848 to 768, so every company here carries a measured
+    date.</p>
+</details>
+</section>
+
+<section id="midmarket-sites" class="tabsec" hidden="">
+<h2 class="tabhead">Mid-market companies: where they trade</h2>
+<p class="note">The same 768 mid-market companies, placed in every Midlands local authority they trade in. Beauhurst's trading-address export fills the authorities Datacity does not hold.</p>
+
+<p class="sub" data-read="" lang="en"><span data-draw="msFirms2" data-source="msStats">-</span> of the 768 mid-market companies have a Midlands trading address, across <span data-draw="msPlaces2" data-source="msStats">-</span> company-and-authority pairs.</p>
+
+<section id="ms-headline" data-embeddable="">
+  <div class="cards">
+    <div class="card">
+      <div class="k">Mid-market companies trading here</div>
+      <div class="v accent" data-draw="msFirms" data-source="msStats">-</div>
+      <div class="s">counted once each, however many places they trade in</div>
+    </div>
+    <div class="card">
+      <div class="k">Trading locations</div>
+      <div class="v" data-draw="msPlaces" data-source="msStats">-</div>
+      <div class="s">company and local authority pairs</div>
+    </div>
+    <div class="card">
+      <div class="k">Midlands employees (est.)</div>
+      <div class="v" data-draw="msEmp" data-source="msStats">-</div>
+      <div class="s">summed across Midlands trading addresses</div>
+    </div>
+    <div class="card">
+      <div class="k">Midlands turnover £m (est.)</div>
+      <div class="v" data-draw="msTurn" data-source="msStats">-</div>
+      <div class="s">summed across Midlands trading addresses</div>
+    </div>
+  </div>
+</section>
+
+<section id="ms-chart" class="block" data-embeddable="">
+  <h2>Where these companies trade</h2>
+  <p class="lead">Local authorities ranked by how many of these companies have a trading address there. The fifteen busiest are shown.</p>
+  <div class="chart dash-skeleton" data-draw="msByLa" data-source="msByLa"></div>
+</section>
+
+<section id="ms-list" class="block">
+  <h2>Every trading location</h2>
+  <p class="lead">One row per company and local authority. A company that trades in six authorities
+    appears six times, so filter by authority first and read the company count above the table.</p>
+  <div class="filters">
+    <div class="fgroup"><label for="ms-la">Local authority</label>
+      <select class="dash-select" id="ms-la" data-draw="msfLa" data-source="msLaOpts"></select></div>
+    <div class="fgroup"><label for="ms-region">Region</label>
+      <select class="dash-select" id="ms-region" data-draw="msfRegion" data-source="msRegionOpts"></select></div>
+    <div class="fgroup"><label for="ms-ca">Combined authority</label>
+      <select class="dash-select" id="ms-ca" data-draw="msfCa" data-source="msCaOpts"></select></div>
+    <div class="fgroup"><label for="ms-based">Based here</label>
+      <select class="dash-select" id="ms-based" data-draw="msfBased" data-source="msBasedOpts"></select></div>
+    <div class="fgroup"><label for="ms-class">Classification</label>
+      <select class="dash-select" id="ms-class" data-draw="msfClass" data-source="msClassOpts"></select></div>
+    <div class="fgroup"><label for="ms-up">Ultimate parent country</label>
+      <select class="dash-select" id="ms-up" data-draw="msfUp" data-source="msUpOpts"></select></div>
+    <div class="fgroup"><label for="ms-q">Search</label>
+      <input class="dash-input" id="ms-q" data-draw="msSearch" type="search" placeholder="Company or group..."></div>
+    <button class="dash-btn" id="ms-reset" type="button">Reset</button>
+  </div>
+  <p class="count"><span data-draw="msShown" data-source="msFiltered">-</span></p>
+  <div class="tablewrap tall">
+    <table class="tbl" data-source="msFiltered" data-row-key="rowkey">
+      <thead><tr>
+        <th data-field="company" data-mssort="company">Company</th>
+        <th data-field="la" data-mssort="la">Local authority</th>
+        <th data-field="site_region" data-mssort="site_region">Region</th>
+        <th data-field="ca" data-mssort="ca">Combined authority</th>
+        <th data-field="based_here" data-mssort="based_here">Based here</th>
+        <th data-field="sites" data-mssort="sites" class="num">Sites</th>
+        <th data-field="est_employees" data-mssort="est_employees" class="num">Employees here (est.)</th>
+        <th data-field="est_turnover_m" data-mssort="est_turnover_m" class="num">Turnover £m here (est.)</th>
+        <th data-field="classification" data-mssort="classification">Classification</th>
+        <th data-field="scaling_year" data-mssort="scaling_year" class="num">Last scaled</th>
+        <th data-field="employees" data-mssort="employees" class="num">Employees (accounts)</th>
+        <th data-field="turnover_m" data-mssort="turnover_m" class="num">Turnover £m (accounts)</th>
+        <th data-field="hq_la" data-mssort="hq_la">HQ local authority</th>
+        <th data-field="up_country" data-mssort="up_country">Ultimate parent country</th>
+        <th data-field="group_name" data-mssort="group_name">Group</th>
+      </tr></thead>
+      <tbody data-draw="msRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<details class="block defs">
+  <summary>Definition</summary>
+  <p>One row is one company in one Midlands local authority. A company that trades in six
+    authorities has six rows, so the row count and the company count differ: the cards above give
+    both. <em>Sites</em> is how many separate addresses the company has in that authority, and
+    <em>Employees here</em> and <em>Turnover here</em> are Datacity's address-level estimates summed
+    across them. <em>Based here</em> says whether this authority is also the one the company's own
+    head office or registered address falls in.</p>
+  <p>458 of the 768 mid-market companies trade somewhere in the West Midlands Combined Authority area and 365 in the East Midlands Combined Authority area.</p>
+  <p>The accounts columns repeat the company's whole-company filed figures on every one of its rows,
+    so summing them down the table double-counts. Sum the estimated columns instead. Only Midlands
+    authorities are listed; these companies trade elsewhere in the UK too.</p>
+</details>
+</section>
+
+<script src="js/gate.js?v=1cbfddef"></script>
+<script src="js/dash.js?v=3eb87ed6"></script>
+<script src="js/app.js?v=2ffee7ad"></script>
+</body>
+</html>
