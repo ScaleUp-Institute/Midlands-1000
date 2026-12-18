@@ -2,10 +2,15 @@
 const SCALEUP = 'Scaleup (>=20%)';
 const SCALING = 'Scaling (10-20%)';
 const CLASS_ORDER = ['Scaleup (>=20%)', 'Scaling (10-20%)', 'No qualifying growth',
-  'Insufficient data'];
+  'Insufficient data', 'Not measured'];
 const CA_ORDER = ['Based there', 'Has a site', 'No'];
 const SAME_ORDER = ['TRUE', 'FALSE'];
 const YESNO = ['Yes', 'No'];
+/* A trading table can run to twenty thousand rows, and a browser takes about
+   ten seconds to lay that many out. Filtering to one local authority never
+   exceeds about thirteen hundred, so the unfiltered view is capped and the
+   count line says so. */
+const SITE_LIMIT = 2000;
 const NUMERIC = new Set(['employees', 'turnover_m', 'scaling_year', 'latest_fy', 'mid_sites',
   'est_employees', 'est_turnover_m', 'sites']);
 
@@ -163,11 +168,26 @@ function optCalc(id, src, field, order) {
       return keys.map((k) => ({ label: k, n: m.get(k) }));
     } });
 }
-/* A table body drawn from a calc, with one cell spec per column. */
-function rowsDraw(name, calcId, sortRef, keyOf, cellsOf) {
+/* A table body drawn from a calc, with one cell spec per column.
+
+   The trading tables run to twenty thousand rows, and building that many
+   cells one element at a time takes about twelve seconds. One HTML string
+   assigned once does the same work in well under a second, so the rows are
+   serialised here rather than created node by node. Everything interpolated
+   is escaped. A table inside a tab that is not on screen is skipped entirely
+   and drawn when that tab is opened. */
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ESC[c]);
+
+function hiddenTab(el) {
+  const sec = el.closest ? el.closest('.tabsec') : null;
+  return !!(sec && sec.hidden);
+}
+
+function rowsDraw(name, calcId, sortRef, keyOf, cellsOf, limit) {
   dash.draw(name, (tb) => {
     const d = dash.data(calcId);
-    if (d.status === 'loading') return;
+    if (d.status === 'loading' || hiddenTab(tb)) return;
     const rows = (d.status === 'ok' ? (d.data || []) : []).slice();
     rows.sort((a, b) => {
       const xv = a[sortRef.key] ?? '', yv = b[sortRef.key] ?? '';
@@ -177,19 +197,18 @@ function rowsDraw(name, calcId, sortRef, keyOf, cellsOf) {
       }
       return d3.ascending(String(xv), String(yv)) * sortRef.dir;
     });
-    tb.replaceChildren();
-    rows.forEach((r) => {
-      const tr = document.createElement('tr');
-      tr.dataset.key = keyOf(r);
+    const out = [];
+    (limit ? rows.slice(0, limit) : rows).forEach((r) => {
+      out.push('<tr data-key="', esc(keyOf(r)), '">');
       cellsOf(r).forEach(([v, cls, tip]) => {
-        const td = document.createElement('td');
-        td.className = cls;
-        td.textContent = v;
-        if (tip) td.title = tip;
-        tr.appendChild(td);
+        out.push('<td');
+        if (cls) out.push(' class="', esc(cls), '"');
+        if (tip) out.push(' title="', esc(tip), '"');
+        out.push('>', esc(v), '</td>');
       });
-      tb.appendChild(tr);
+      out.push('</tr>');
     });
+    tb.innerHTML = out.join('');
   });
 }
 function wireSort(sectionId, attr, sortRef, drawName) {
@@ -425,15 +444,20 @@ function siteCohort(K, SRC) {
     [r.classification, ''], [r.scaling_year || '-', 'num'],
     [r.hq_la || '-', ''], [r.up_country || '-', ''],
     [r.group_name || '-', 'grp']
-  ]);
+  ], SITE_LIMIT);
   wireSort(`${K}-list`, `${K}sort`, sortRef, `${K}Rows`);
 
   dash.draw(`${K}Shown`, (el) => {
     const d = dash.data(`${K}Filtered`);
     if (d.status !== 'ok') { el.textContent = '-'; return; }
     const firms = new Set(d.data.map((r) => r.chid)).size;
-    el.textContent = `Showing ${nf(d.data.length)} trading locations, covering ${nf(firms)} `
-      + `${firms === 1 ? 'company' : 'companies'}.`;
+    const n = d.data.length;
+    el.textContent = `Showing ${nf(n)} trading locations, covering ${nf(firms)} `
+      + `${firms === 1 ? 'company' : 'companies'}.`
+      + (n > SITE_LIMIT
+        ? ` The table below lists the first ${nf(SITE_LIMIT)}; filter by local authority `
+          + 'to bring the whole of one area into view.'
+        : '');
   });
 }
 
@@ -444,6 +468,12 @@ siteCohort('ms', 'mmSites');
 
 /* ---- tabs --------------------------------------------------------------- */
 const TABS = ['large', 'large-sites', 'midmarket', 'midmarket-sites'];
+const TAB_DRAWS = {
+  large: ['lgRows', 'lgByClass', 'lgGroupRows'],
+  'large-sites': ['lsRows', 'lsByLa'],
+  midmarket: ['mmRows', 'mmByClass', 'mmGroupRows'],
+  'midmarket-sites': ['msRows', 'msByLa']
+};
 TABS.forEach((id) => {
   const btn = document.querySelector('#tab-' + id);
   if (!btn) return;
@@ -458,6 +488,7 @@ TABS.forEach((id) => {
       if (s) s.hidden = other !== id;
     });
     dash.setLink('tab-' + id);
+    (TAB_DRAWS[id] || []).forEach((n) => dash.draw(n));
   };
 });
 
