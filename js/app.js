@@ -432,6 +432,7 @@ function siteCohort(K, SRC) {
         up_country: a.up_country, classification: a.classification,
         scaling_year: a.scaling_year, hq_la: a.hq_la,
         status_now: a.status_now, growth_now_pct: a.growth_now_pct,
+        main_op_region: a.main_op_region, same_region: a.same_region,
         n_las: las.length,
         la_label: las.length === 1 ? las[0] : `${las.length} authorities`,
         las_text: las.join(', '),
@@ -508,7 +509,8 @@ function siteCohort(K, SRC) {
   const sortRef = { key: 'est_employees', dir: -1 };
   rowsDraw(`${K}Rows`, `${K}Filtered`, sortRef, (r) => r.chid, (r) => [
     [r.company, 'co'], [r.la_label, 'sites', r.las_text],
-    [r.site_region || '-', ''], [r.ca || '-', ''], [r.based_here, ''],
+    [r.site_region || '-', ''], [r.ca || '-', ''],
+    [r.main_op_region || '-', ''], [r.same_region || '-', ''], [r.based_here, ''],
     [n0(r.sites), 'num'], [n0(r.est_employees), 'num'], [n0(r.est_turnover_m), 'num'],
     [r.classification, ''], [r.scaling_year || '-', 'num'],
     [r.status_now || '-', ''], [n0(r.growth_now_pct), 'num'],

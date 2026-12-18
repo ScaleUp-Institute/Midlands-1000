@@ -246,6 +246,8 @@
         <th data-field="la_label" data-lssort="n_las">Trading authorities</th>
         <th data-field="site_region" data-lssort="site_region">Region</th>
         <th data-field="ca" data-lssort="ca">Combined authority</th>
+        <th data-field="main_op_region" data-lssort="main_op_region">Main operating region</th>
+        <th data-field="same_region" data-lssort="same_region">HQ = operations</th>
         <th data-field="based_here" data-lssort="based_here">Based here</th>
         <th data-field="sites" data-lssort="sites" class="num">Sites</th>
         <th data-field="est_employees" data-lssort="est_employees" class="num">Midlands employees (est.)</th>
@@ -281,6 +283,10 @@
     by the first measure and a scaling company by the second, and <em>Growth now</em> gives
     the rate. Of the 1,398 companies here that have cleared the 20% test at some point, 435 still clear it on their latest three years. Count who <em>has</em> scaled with Classification; count who
     <em>is</em> scaling with Status now.</p>
+  <p><em>Main operating region</em> is the UK region holding the largest share of the company's
+    estimated employment across every address it works from, Midlands or not, and <em>HQ =
+    operations</em> reads TRUE when that is also the region its head office or registered address
+    sits in. They are the same two columns the HQ tabs carry and mean the same thing. This needs every address a company works from, so it is taken from the address-level data rather than the trading list, and it is blank where that data does not reach the company.</p>
   <p>Only Midlands authorities are listed; these companies trade elsewhere in the UK too.</p>
 </details>
 </section>
@@ -482,6 +488,8 @@
         <th data-field="la_label" data-mssort="n_las">Trading authorities</th>
         <th data-field="site_region" data-mssort="site_region">Region</th>
         <th data-field="ca" data-mssort="ca">Combined authority</th>
+        <th data-field="main_op_region" data-mssort="main_op_region">Main operating region</th>
+        <th data-field="same_region" data-mssort="same_region">HQ = operations</th>
         <th data-field="based_here" data-mssort="based_here">Based here</th>
         <th data-field="sites" data-mssort="sites" class="num">Sites</th>
         <th data-field="est_employees" data-mssort="est_employees" class="num">Midlands employees (est.)</th>
@@ -517,6 +525,10 @@
     by the first measure and a scaling company by the second, and <em>Growth now</em> gives
     the rate. Of the 1,007 companies here that have cleared the 20% test at some point, 524 still clear it on their latest three years. Count who <em>has</em> scaled with Classification; count who
     <em>is</em> scaling with Status now.</p>
+  <p><em>Main operating region</em> is the UK region holding the largest share of the company's
+    estimated employment across every address it works from, Midlands or not, and <em>HQ =
+    operations</em> reads TRUE when that is also the region its head office or registered address
+    sits in. They are the same two columns the HQ tabs carry and mean the same thing. This needs every address a company works from, so it is taken from the address-level data. That reaches 724 of the 1,571 companies on this tab, so the two columns are blank for the rest - not recorded, rather than no match.</p>
   <p>Only Midlands authorities are listed; these companies trade elsewhere in the UK too.</p>
 </details>
 </section>
@@ -525,6 +537,6 @@
 
 <script src="js/gate.js?v=1cbfddef"></script>
 <script src="js/dash.js?v=e09c5504"></script>
-<script src="js/app.js?v=8fa57878"></script>
+<script src="js/app.js?v=a5a83a57"></script>
 </body>
 </html>
