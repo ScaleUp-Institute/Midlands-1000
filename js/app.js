@@ -373,6 +373,7 @@ function hqCohort(K, SRC) {
     [r.local_authority || '-', ''], [r.main_op_region || '-', ''],
     [r.same_region || '-', ''],
     [r.mid_sites || '-', 'num', r.operating_las || ''],
+    [n0(r.est_employees), 'num'], [n0(r.est_turnover_m), 'num'],
     [r.wmca, ''], [r.emcca, ''], [r.classification, ''],
     [r.scaling_year || '-', 'num'], [r.qualified_on || '-', ''],
     [r.status_now || '-', ''], [n0(r.growth_now_pct), 'num'],
