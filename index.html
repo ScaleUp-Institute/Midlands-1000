@@ -5,18 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Midlands 1000</title>
-<link rel="stylesheet" href="css/styles.css?v=f65a15eb">
+<link rel="icon" href="img/scaleup-institute.png">
+<link rel="stylesheet" href="css/styles.css?v=10512c40">
+<style>
+  /* The page behind #app, so a chosen theme does not leave a pale margin.
+     #app itself carries every other colour. */
+  html, body { margin: 0; padding: 20px 22px; background: #ffffff; }
+  @media (prefers-color-scheme: dark) { html, body { background: #14181c; } }
+  body:has(#app.theme-light) { background: #ffffff; }
+  body:has(#app.theme-dark) { background: #14181c; }
+</style>
 </head>
 <body>
 
+<div id="app" class="theme-auto">
+
 <header class="hd">
-  <h1>Midlands 1000</h1>
-  <p class="note">Two cohorts, each read two ways. The <b>HQ</b> tabs put every company in one place,
-    the one its head office or registered address falls in. The <b>trading locations</b> tabs put it
-    in every Midlands authority it actually trades in, so a business with sites across the region is
-    counted in each of them. The scaling test behind both is applied to each company's own filed
-    accounts rather than taken from a supplied label, so every date traces back to a pair of
-    filings.</p>
+  <div class="hdrow">
+    <div class="hdmain">
+      <h1>Midlands 1000</h1>
+      <p class="note">Two cohorts, each read two ways. The <b>HQ</b> tabs put every company in one
+        place, the one its head office or registered address falls in. The <b>trading locations</b>
+        tabs put it in every Midlands authority it actually trades in, so a business with sites
+        across the region is counted in each of them. The scaling test behind both is applied to
+        each company's own filed accounts rather than taken from a supplied label, so every date
+        traces back to a pair of filings.</p>
+    </div>
+    <div class="hdside">
+      <img class="logo" src="img/scaleup-institute.png" alt="ScaleUp Institute">
+      <div class="themeset" role="group" aria-label="Theme">
+        <button class="themebtn on" id="theme-auto" type="button" aria-pressed="true">Auto</button>
+        <button class="themebtn" id="theme-light" type="button" aria-pressed="false">Light</button>
+        <button class="themebtn" id="theme-dark" type="button" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
 </header>
 
 <nav class="tabs" id="tabs" aria-label="Views">
@@ -48,11 +71,6 @@
       <div class="k">Scaling (10-20%/yr)</div>
       <div class="v" data-draw="lgScaling" data-source="lgScaling">-</div>
       <div class="s">the same test at 10% a year</div>
-    </div>
-    <div class="card">
-      <div class="k">Midlands employees (est.)</div>
-      <div class="v" data-draw="lgEstEmp" data-source="lgEstEmp">-</div>
-      <div class="s">summed across Midlands trading addresses</div>
     </div>
   </div>
 </section>
@@ -118,8 +136,6 @@
         <th data-field="main_op_region" data-lgsort="main_op_region">Main operating region</th>
         <th data-field="same_region" data-lgsort="same_region">HQ = operations</th>
         <th data-field="mid_sites" data-lgsort="mid_sites" class="num">Midlands sites</th>
-        <th data-field="est_employees" data-lgsort="est_employees" class="num">Midlands employees (est.)</th>
-        <th data-field="est_turnover_m" data-lgsort="est_turnover_m" class="num">Midlands turnover £m (est.)</th>
         <th data-field="wmca" data-lgsort="wmca">West Midlands CA</th>
         <th data-field="emcca" data-lgsort="emcca">East Midlands CA</th>
         <th data-field="classification" data-lgsort="classification">Classification</th>
@@ -142,9 +158,9 @@
     companies. There is no ranking or top slice - every company meeting the size test is here.</p>
   <p>A company is a <b>scaleup</b> if, over a three-year window, it averaged at least 20% a year growth in turnover or headcount, having had at least 10 employees at the window start. <b>Scaling (10-20%)</b> is the same test at 10%. <em>Last scaled</em> is the most recent window the company cleared, recomputed from its own filed accounts rather than taken from a supplied label.</p>
   <p>The headcount the selection used is the figure in the filed accounts, which covers the whole
-    company wherever it trades, not only its Midlands sites. <em>Employees (accounts)</em> is that
-    company-wide figure; <em>Midlands employees (est.)</em> is Datacity's estimate of the part that
-    sits in the Midlands.</p>
+    company wherever it trades, not only its Midlands sites. Where a company employs 500 nationally
+    but fewer than that here, it is still in this list. The <b>trading locations</b> tab gives the
+    estimated Midlands share.</p>
 </details>
 </section>
 
@@ -220,8 +236,6 @@
         <th data-field="est_turnover_m" data-lssort="est_turnover_m" class="num">Turnover £m here (est.)</th>
         <th data-field="classification" data-lssort="classification">Classification</th>
         <th data-field="scaling_year" data-lssort="scaling_year" class="num">Last scaled</th>
-        <th data-field="employees" data-lssort="employees" class="num">Employees (accounts)</th>
-        <th data-field="turnover_m" data-lssort="turnover_m" class="num">Turnover £m (accounts)</th>
         <th data-field="hq_la" data-lssort="hq_la">HQ local authority</th>
         <th data-field="up_country" data-lssort="up_country">Ultimate parent country</th>
         <th data-field="group_name" data-lssort="group_name">Group</th>
@@ -236,13 +250,12 @@
   <p>One row is one company in one Midlands local authority. A company that trades in six
     authorities has six rows, so the row count and the company count differ: the cards above give
     both. <em>Sites</em> is how many separate addresses the company has in that authority, and
-    <em>Employees here</em> and <em>Turnover here</em> are Datacity's address-level estimates summed
-    across them. <em>Based here</em> says whether this authority is also the one the company's own
+    <em>Employees here</em> and <em>Turnover here</em> are address-level estimates summed across
+    them. They are estimates, not filed figures, and a blank means no figure is recorded rather
+    than none. <em>Based here</em> says whether this authority is also the one the company's own
     head office or registered address falls in.</p>
   <p>504 of the 1,059 large companies trade somewhere in the West Midlands Combined Authority area and 429 in the East Midlands Combined Authority area. Both are well above the counts <em>based</em> in those areas, 283 and 220, which is the point of reading this tab alongside the HQ one.</p>
-  <p>The accounts columns repeat the company's whole-company filed figures on every one of its rows,
-    so summing them down the table double-counts. Sum the estimated columns instead. Only Midlands
-    authorities are listed; these companies trade elsewhere in the UK too.</p>
+  <p>Only Midlands authorities are listed; these companies trade elsewhere in the UK too.</p>
 </details>
 </section>
 
@@ -268,11 +281,6 @@
       <div class="k">Scaling (10-20%/yr)</div>
       <div class="v" data-draw="mmScaling" data-source="mmScaling">-</div>
       <div class="s">the same test at 10% a year</div>
-    </div>
-    <div class="card">
-      <div class="k">Midlands employees (est.)</div>
-      <div class="v" data-draw="mmEstEmp" data-source="mmEstEmp">-</div>
-      <div class="s">summed across Midlands trading addresses</div>
     </div>
   </div>
 </section>
@@ -338,8 +346,6 @@
         <th data-field="main_op_region" data-mmsort="main_op_region">Main operating region</th>
         <th data-field="same_region" data-mmsort="same_region">HQ = operations</th>
         <th data-field="mid_sites" data-mmsort="mid_sites" class="num">Midlands sites</th>
-        <th data-field="est_employees" data-mmsort="est_employees" class="num">Midlands employees (est.)</th>
-        <th data-field="est_turnover_m" data-mmsort="est_turnover_m" class="num">Midlands turnover £m (est.)</th>
         <th data-field="wmca" data-mmsort="wmca">West Midlands CA</th>
         <th data-field="emcca" data-mmsort="emcca">East Midlands CA</th>
         <th data-field="classification" data-mmsort="classification">Classification</th>
@@ -360,10 +366,9 @@
   <summary>Definition</summary>
   <p><b>Selection criteria:</b> a minimum of 10 employees <em>or</em> £10m turnover, and a maximum
     of 500 employees. <b>Selection method:</b> a top slice, ranked on three-year average annual
-    growth rate measured by employees, by turnover, or by both. The source population is Beauhurst's
-    own scaling and scaleup list for the two combined authority areas, so unlike the 500+ list this
-    cohort had already been selected for growth before we measured it. Read the two cohorts
-    separately: the share clearing the test here is not comparable with the 500+ figure.</p>
+    growth rate measured by employees, by turnover, or by both. This cohort had already been
+    selected for growth before we measured it, so read the two cohorts separately: the share
+    clearing the test here is not comparable with the 500+ figure.</p>
   <p>A company is a <b>scaleup</b> if, over a three-year window, it averaged at least 20% a year growth in turnover or headcount, having had at least 10 employees at the window start. <b>Scaling (10-20%)</b> is the same test at 10%. <em>Last scaled</em> is the most recent window the company cleared, recomputed from its own filed accounts rather than taken from a supplied label.</p>
   <p>Companies our test placed in <em>No qualifying growth</em> or <em>Insufficient data</em> have
     been removed, taking the cohort from 848 to 768, so every company here carries a measured
@@ -373,7 +378,7 @@
 
 <section id="midmarket-sites" class="tabsec" hidden="">
 <h2 class="tabhead">Mid-market companies: where they trade</h2>
-<p class="note">The same 768 mid-market companies, placed in every Midlands local authority they trade in. Beauhurst's trading-address export fills the authorities Datacity does not hold.</p>
+<p class="note">The same 768 mid-market companies, placed in every Midlands local authority they trade in.</p>
 
 <p class="sub" data-read="" lang="en"><span data-draw="msFirms2" data-source="msStats">-</span> of the 768 mid-market companies have a Midlands trading address, across <span data-draw="msPlaces2" data-source="msStats">-</span> company-and-authority pairs.</p>
 
@@ -443,8 +448,6 @@
         <th data-field="est_turnover_m" data-mssort="est_turnover_m" class="num">Turnover £m here (est.)</th>
         <th data-field="classification" data-mssort="classification">Classification</th>
         <th data-field="scaling_year" data-mssort="scaling_year" class="num">Last scaled</th>
-        <th data-field="employees" data-mssort="employees" class="num">Employees (accounts)</th>
-        <th data-field="turnover_m" data-mssort="turnover_m" class="num">Turnover £m (accounts)</th>
         <th data-field="hq_la" data-mssort="hq_la">HQ local authority</th>
         <th data-field="up_country" data-mssort="up_country">Ultimate parent country</th>
         <th data-field="group_name" data-mssort="group_name">Group</th>
@@ -459,18 +462,19 @@
   <p>One row is one company in one Midlands local authority. A company that trades in six
     authorities has six rows, so the row count and the company count differ: the cards above give
     both. <em>Sites</em> is how many separate addresses the company has in that authority, and
-    <em>Employees here</em> and <em>Turnover here</em> are Datacity's address-level estimates summed
-    across them. <em>Based here</em> says whether this authority is also the one the company's own
+    <em>Employees here</em> and <em>Turnover here</em> are address-level estimates summed across
+    them. They are estimates, not filed figures, and a blank means no figure is recorded rather
+    than none. <em>Based here</em> says whether this authority is also the one the company's own
     head office or registered address falls in.</p>
   <p>458 of the 768 mid-market companies trade somewhere in the West Midlands Combined Authority area and 365 in the East Midlands Combined Authority area.</p>
-  <p>The accounts columns repeat the company's whole-company filed figures on every one of its rows,
-    so summing them down the table double-counts. Sum the estimated columns instead. Only Midlands
-    authorities are listed; these companies trade elsewhere in the UK too.</p>
+  <p>Only Midlands authorities are listed; these companies trade elsewhere in the UK too.</p>
 </details>
 </section>
 
+</div>
+
 <script src="js/gate.js?v=1cbfddef"></script>
 <script src="js/dash.js?v=3eb87ed6"></script>
-<script src="js/app.js?v=2ffee7ad"></script>
+<script src="js/app.js?v=99364212"></script>
 </body>
 </html>

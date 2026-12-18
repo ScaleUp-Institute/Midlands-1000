@@ -1,37 +1,60 @@
-/* Midlands 1000 - standalone stylesheet.
-   The artifact version inherited Claude's design-system variables; this is
-   the same look written out in plain values, light and dark. */
-:root {
+/* Midlands 1000 - one stylesheet, used by both the artifact and the static
+   site. Every colour is declared on #app so the theme switch can change the
+   whole dashboard by swapping one class: .theme-auto follows the device,
+   .theme-light and .theme-dark are fixed. */
+#app {
   --bg: #ffffff;
   --fg: #1f2429;
   --fg-muted: #5d6b78;
   --panel: #f7f9fb;
   --line: #dfe5ea;
   --accent: #2F6DB5;
-  --ok: #1f7a4d;
   --bad: #b3261e;
   --chart-muted: #c2ced9;
+  --logo-filter: none;
   --radius: 8px;
   --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --gap-xs: 4px; --gap-sm: 8px; --gap-md: 14px; --gap-lg: 22px; --gap-xl: 34px;
   --fs-title: 30px; --fs-heading: 19px; --fs-body: 15px; --fs-caption: 13px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 var(--fs-body)/1.55 var(--sans);
+  padding: 4px 2px 40px;
+}
+#app.theme-dark {
+  --bg: #14181c; --fg: #e7edf2; --fg-muted: #9aa8b4; --panel: #1b2126;
+  --line: #2b343c; --accent: #6FA8DC; --bad: #ff8d84; --chart-muted: #3b4752;
+  --logo-filter: brightness(0) invert(1);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  #app.theme-auto {
     --bg: #14181c; --fg: #e7edf2; --fg-muted: #9aa8b4; --panel: #1b2126;
-    --line: #2b343c; --accent: #6FA8DC; --ok: #5fcf96; --bad: #ff8d84;
-    --chart-muted: #3b4752;
+    --line: #2b343c; --accent: #6FA8DC; --bad: #ff8d84; --chart-muted: #3b4752;
+    --logo-filter: brightness(0) invert(1);
   }
 }
-* { box-sizing: border-box; }
-body { margin: 0; padding: 26px 24px 60px; background: var(--bg); color: var(--fg);
-  font: 400 var(--fs-body)/1.55 var(--sans); max-width: 1500px; }
-a { color: var(--accent); }
+#app *, #app *::before, #app *::after { box-sizing: border-box; }
 
+/* ---- header ------------------------------------------------------------ */
 .hd { margin-bottom: var(--gap-xl); }
+.hdrow { display: flex; gap: var(--gap-lg); align-items: flex-start;
+  justify-content: space-between; flex-wrap: wrap; }
+.hdmain { flex: 1 1 420px; min-width: 0; }
+.hdside { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end;
+  gap: var(--gap-sm); }
+.logo { display: block; width: 180px; max-width: 40vw; height: auto;
+  filter: var(--logo-filter); }
+.themeset { display: flex; gap: 2px; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 2px; background: var(--panel); }
+.themebtn { font: inherit; font-size: 12px; line-height: 1; cursor: pointer;
+  padding: 5px 9px; border: 0; border-radius: 6px; background: none;
+  color: var(--fg-muted); }
+.themebtn:hover { color: var(--fg); }
+.themebtn.on { background: var(--bg); color: var(--fg); font-weight: 500; }
+
 .hd h1 { font-family: var(--serif); font-weight: 400; font-size: var(--fs-title);
-  margin: 0 0 var(--gap-sm); }
+  margin: 0 0 var(--gap-sm); color: var(--fg); }
 .sub { font-size: var(--fs-heading); margin: 0 0 var(--gap-lg); line-height: 1.45; }
 .tabs { display: flex; flex-wrap: wrap; gap: var(--gap-xs);
   border-bottom: 1px solid var(--line); margin-bottom: var(--gap-lg); }
@@ -41,15 +64,17 @@ a { color: var(--accent); }
 .tab:hover { color: var(--fg); }
 .tab.on { color: var(--fg); border-bottom-color: var(--accent); font-weight: 500; }
 .tabhead { font-family: var(--serif); font-weight: 400; font-size: var(--fs-heading);
-  margin: 0 0 var(--gap-xs); }
+  margin: 0 0 var(--gap-xs); color: var(--fg); }
 .tabsec > .note:first-child, .tabsec > .tabhead + .note {
   margin-top: 0; margin-bottom: var(--gap-lg); }
 .note, .caveat { color: var(--fg-muted); font-size: var(--fs-caption); line-height: 1.5;
   margin: var(--gap-sm) 0 0; }
 .lead { color: var(--fg-muted); margin: 0 0 var(--gap-md); line-height: 1.5; }
 .block { margin-top: var(--gap-xl); }
-.block h2 { font-size: var(--fs-heading); font-weight: 500; margin: 0 0 var(--gap-xs); }
+.block h2 { font-size: var(--fs-heading); font-weight: 500; margin: 0 0 var(--gap-xs);
+  color: var(--fg); }
 
+/* ---- cards and chart --------------------------------------------------- */
 .cards { display: grid; gap: var(--gap-md);
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .card { background: var(--panel); border: 1px solid var(--line);
@@ -59,7 +84,6 @@ a { color: var(--accent); }
   font-variant-numeric: tabular-nums; margin: var(--gap-xs) 0; line-height: 1.1; }
 .card .v.accent { color: var(--accent); }
 .card .s { font-size: var(--fs-caption); color: var(--fg-muted); line-height: 1.35; }
-
 .chart { position: relative; min-height: 180px; }
 .vlab { fill: var(--fg); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
 .tip { position: absolute; pointer-events: none; opacity: 0; transition: opacity .1s;
@@ -68,13 +92,14 @@ a { color: var(--accent); }
   padding: 6px 9px; font-size: var(--fs-caption); white-space: nowrap; z-index: 5; }
 .tip b { font-variant-numeric: tabular-nums; }
 
+/* ---- tables ------------------------------------------------------------ */
 .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .tablewrap.tall { max-height: 72vh; overflow-y: auto; }
 .tbl { border-collapse: collapse; width: 100%; font-size: var(--fs-caption); }
 .tbl th, .tbl td { text-align: left; padding: 7px 10px; white-space: nowrap;
   border-bottom: 1px solid var(--line); }
 .tbl th { position: sticky; top: 0; background: var(--panel); font-weight: 500;
-  user-select: none; z-index: 1; }
+  user-select: none; z-index: 1; color: var(--fg); }
 .tbl th[data-lgsort], .tbl th[data-mmsort], .tbl th[data-lssort], .tbl th[data-mssort] {
   cursor: pointer; }
 .tbl th[data-lgsort]:hover, .tbl th[data-mmsort]:hover,
@@ -85,6 +110,7 @@ a { color: var(--accent); }
 .tbl td.co { white-space: normal; min-width: 190px; }
 .tbl td.grp { white-space: normal; max-width: 200px; }
 
+/* ---- filters and notes ------------------------------------------------- */
 .filters { display: flex; flex-wrap: wrap; gap: var(--gap-sm);
   margin-bottom: var(--gap-sm); align-items: end; }
 .fgroup { display: flex; flex-direction: column; gap: 3px; }
@@ -94,15 +120,15 @@ a { color: var(--accent); }
   background-color: var(--panel); color: var(--fg); max-width: 230px; }
 .dash-btn { cursor: pointer; }
 .count { font-size: var(--fs-caption); color: var(--fg-muted); margin: var(--gap-sm) 0 0; }
-
-.defs { font-size: var(--fs-caption); line-height: 1.6; margin-top: var(--gap-xl); }
+.defs { font-size: var(--fs-caption); line-height: 1.6; margin-top: var(--gap-xl);
+  color: var(--fg); }
 .defs summary { cursor: pointer; font-size: var(--fs-body); font-weight: 500; }
 .defs p { max-width: 70ch; }
 .failed { color: var(--bad); font-size: var(--fs-caption); }
 .dash-skeleton { opacity: .45; }
 
 @media print {
-  .filters, .tabs { display: none; }
+  .filters, .tabs, .themeset { display: none; }
   .tabsec[hidden] { display: block !important; }
   .tablewrap, .tablewrap.tall { overflow: visible; max-height: none; }
 }

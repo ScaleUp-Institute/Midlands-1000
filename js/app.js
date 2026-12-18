@@ -1,4 +1,4 @@
-/* Midlands 1000. Four views: two cohorts, each by HQ and by trading location. */
+/* Midlands scaling companies. Four views: two cohorts, each by HQ and by trading location. */
 const SCALEUP = 'Scaleup (>=20%)';
 const SCALING = 'Scaling (10-20%)';
 const CLASS_ORDER = ['Scaleup (>=20%)', 'Scaling (10-20%)', 'No qualifying growth',
@@ -264,8 +264,6 @@ function hqCohort(K, SRC) {
     fn: (rows) => rows.filter((r) => r.classification === SCALEUP).length });
   dash.calc(`${K}Scaling`, { inputs: [SRC], title: 'Scaling at 10 to 20% a year',
     fn: (rows) => rows.filter((r) => r.classification === SCALING).length });
-  dash.calc(`${K}EstEmp`, { inputs: [SRC], title: 'Estimated Midlands employees',
-    fn: (rows) => d3.sum(rows, (r) => (r.est_employees === '' ? 0 : +r.est_employees)) });
   dash.calc(`${K}ByClass`, { inputs: [SRC], title: 'Companies by classification',
     fn: (rows) => {
       const m = d3.rollup(rows, (v) => v.length, (r) => r.classification);
@@ -310,7 +308,6 @@ function hqCohort(K, SRC) {
 
   [`${K}Total1`, `${K}Total2`, `${K}Total3`].forEach((n) => num(n, `${K}Total`));
   num(`${K}Scaling`, `${K}Scaling`);
-  num(`${K}EstEmp`, `${K}EstEmp`);
   [`${K}Scaleups`, `${K}Scaleups2`].forEach((n) => num(n, `${K}Scaleups`));
   dash.draw(`${K}ByClass`, (el) => hbars(el, `${K}ByClass`, {
     aria: 'Companies by classification',
@@ -341,7 +338,6 @@ function hqCohort(K, SRC) {
     [r.local_authority || '-', ''], [r.main_op_region || '-', ''],
     [r.same_region || '-', ''],
     [r.mid_sites || '-', 'num', r.operating_las || ''],
-    [n0(r.est_employees), 'num'], [n0(r.est_turnover_m), 'num'],
     [r.wmca, ''], [r.emcca, ''], [r.classification, ''],
     [r.scaling_year || '-', 'num'], [r.qualified_on || '-', ''],
     [n0(r.employees), 'num'], [n0(r.turnover_m), 'num'],
@@ -427,7 +423,6 @@ function siteCohort(K, SRC) {
     [r.based_here, ''],
     [r.sites || '-', 'num'], [n0(r.est_employees), 'num'], [n0(r.est_turnover_m), 'num'],
     [r.classification, ''], [r.scaling_year || '-', 'num'],
-    [n0(r.employees), 'num'], [n0(r.turnover_m), 'num'],
     [r.hq_la || '-', ''], [r.up_country || '-', ''],
     [r.group_name || '-', 'grp']
   ]);
@@ -465,3 +460,29 @@ TABS.forEach((id) => {
     dash.setLink('tab-' + id);
   };
 });
+
+/* ---- theme ------------------------------------------------------------- */
+(function () {
+  const app = document.querySelector('#app');
+  const MODES = ['auto', 'light', 'dark'];
+  const btns = MODES.map((m) => document.querySelector('#theme-' + m));
+  if (!app || btns.some((b) => !b)) return;
+  let mode = 'auto';
+  try { mode = localStorage.getItem('m1000-theme') || 'auto'; } catch (e) { /* private mode */ }
+  if (MODES.indexOf(mode) < 0) mode = 'auto';
+  function apply() {
+    app.className = 'theme-' + mode;
+    MODES.forEach((m, i) => {
+      btns[i].className = m === mode ? 'themebtn on' : 'themebtn';
+      btns[i].setAttribute('aria-pressed', String(m === mode));
+    });
+  }
+  MODES.forEach((m, i) => {
+    btns[i].onclick = () => {
+      mode = m;
+      try { localStorage.setItem('m1000-theme', mode); } catch (e) { /* private mode */ }
+      apply();
+    };
+  });
+  apply();
+})();
