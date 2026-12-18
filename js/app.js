@@ -6,15 +6,15 @@ const CLASS_ORDER = ['Scaleup (>=20%)', 'Scaling (10-20%)', 'No qualifying growt
 const CA_ORDER = ['Based there', 'Has a site', 'No'];
 const SAME_ORDER = ['TRUE', 'FALSE'];
 const YESNO = ['Yes', 'No'];
-/* A trading table can run to twenty thousand rows, and a browser takes about
-   ten seconds to lay that many out. Filtering to one local authority never
-   exceeds about thirteen hundred, so the unfiltered view is capped and the
-   count line says so. */
-const SITE_LIMIT = 2000;
 const NUMERIC = new Set(['employees', 'turnover_m', 'scaling_year', 'latest_fy', 'mid_sites',
-  'est_employees', 'est_turnover_m', 'sites']);
+  'est_employees', 'est_turnover_m', 'sites', 'n_las']);
 
 const nf = d3.format(',');
+/* True when the element sits in a tab that is not currently shown. */
+function hiddenTab(el) {
+  const sec = el.closest ? el.closest('.tabsec') : null;
+  return !!(sec && sec.hidden);
+}
 const n0 = (v) => (v === '' || v == null ? '-' : nf(+v));
 
 /* ---- shared helpers ----------------------------------------------------- */
@@ -69,8 +69,25 @@ function tipParts(label, n, extra) {
   return [a, b];
 }
 
+/* Label widths are needed to decide where the bars start. Measuring them in
+   the SVG means a forced re-layout per label, and on a page carrying a few
+   thousand table rows that cost most of a second per chart. A canvas measures
+   the same text without touching layout at all. */
+const textWidth = (function () {
+  let ctx = null;
+  return function (s, font) {
+    if (!ctx) ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = font || '13px system-ui, -apple-system, "Segoe UI", sans-serif';
+    return ctx.measureText(String(s)).width;
+  };
+})();
+
 function hbars(el, id, opts) {
   const o = opts || {};
+  /* A chart in a tab that is not on screen has nothing to measure against, and
+     drawing it on every filter change is pure waste. It is drawn when its tab
+     is opened instead. */
+  if (hiddenTab(el)) return;
   const d = ready(el, id);
   if (!d) return;
   const rows = d.data || [];
@@ -94,17 +111,13 @@ function hbars(el, id, opts) {
     role: 'img', 'aria-label': o.aria || 'Bar chart' });
   el.appendChild(svg);
 
-  /* Measure the longest label so the bars start clear of it. This needs the
-     node in the rendered tree, which is why the chart is redrawn when its tab
-     is opened rather than once at load. */
-  const probe = mk('text', { class: 'vlab', opacity: '0' });
-  svg.appendChild(probe);
+  /* Measure the longest label so the bars start clear of it, on a canvas
+     rather than in the SVG: measuring in the document forces a re-layout per
+     label, which costs most of a second once a few thousand table rows are on
+     the page. */
+  const font = getComputedStyle(el).fontSize + ' ' + getComputedStyle(el).fontFamily;
   let labW = 0;
-  rows.forEach((r) => {
-    probe.textContent = r.label;
-    labW = Math.max(labW, probe.getComputedTextLength());
-  });
-  probe.remove();
+  rows.forEach((r) => { labW = Math.max(labW, textWidth(r.label, font)); });
 
   const left = Math.min(labW + 12, Math.max(90, W * 0.42));
   const x1 = Math.max(left + 10, W - 54);
@@ -160,7 +173,7 @@ function searchDraw(name, param) {
   });
 }
 function optCalc(id, src, field, order) {
-  dash.calc(id, { inputs: [src], title: 'Filter choices',
+  dash.calc(id, { inputs: [src], title: 'Filter choices', static: true,
     fn: (rows) => {
       const m = d3.rollup(rows, (v) => v.length, (r) => r[field] || '');
       const keys = [...m.keys()].filter((k) => k !== '');
@@ -178,11 +191,6 @@ function optCalc(id, src, field, order) {
    and drawn when that tab is opened. */
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ESC[c]);
-
-function hiddenTab(el) {
-  const sec = el.closest ? el.closest('.tabsec') : null;
-  return !!(sec && sec.hidden);
-}
 
 function rowsDraw(name, calcId, sortRef, keyOf, cellsOf, limit) {
   dash.draw(name, (tb) => {
@@ -222,7 +230,7 @@ function wireSort(sectionId, attr, sortRef, drawName) {
   });
 }
 function groupCalcs(K, SRC) {
-  dash.calc(`${K}GroupRows`, { inputs: [SRC],
+  dash.calc(`${K}GroupRows`, { inputs: [SRC], static: true,
     title: 'Corporate groups with more than one company in the list',
     fn: (rows) => {
       const g = d3.group(rows.filter((r) => r.group_id), (r) => r.group_id);
@@ -236,7 +244,7 @@ function groupCalcs(K, SRC) {
         || d3.ascending(a.group_name, b.group_name));
       return out.slice(0, 15);
     } });
-  dash.calc(`${K}GroupStats`, { inputs: [SRC], title: 'Group totals',
+  dash.calc(`${K}GroupStats`, { inputs: [SRC], static: true, title: 'Group totals',
     fn: (rows) => {
       const g = d3.group(rows.filter((r) => r.group_id), (r) => r.group_id);
       let n = 0, groups = 0, dbl = 0;
@@ -277,13 +285,13 @@ function groupCalcs(K, SRC) {
 
 /* ---- a cohort seen by head office --------------------------------------- */
 function hqCohort(K, SRC) {
-  dash.calc(`${K}Total`, { inputs: [SRC], title: 'Companies in the list',
+  dash.calc(`${K}Total`, { inputs: [SRC], static: true, title: 'Companies in the list',
     fn: (rows) => rows.length });
-  dash.calc(`${K}Scaleups`, { inputs: [SRC], title: 'Scaleups at 20% a year',
+  dash.calc(`${K}Scaleups`, { inputs: [SRC], static: true, title: 'Scaleups at 20% a year',
     fn: (rows) => rows.filter((r) => r.classification === SCALEUP).length });
-  dash.calc(`${K}Scaling`, { inputs: [SRC], title: 'Scaling at 10 to 20% a year',
+  dash.calc(`${K}Scaling`, { inputs: [SRC], static: true, title: 'Scaling at 10 to 20% a year',
     fn: (rows) => rows.filter((r) => r.classification === SCALING).length });
-  dash.calc(`${K}ByClass`, { inputs: [SRC], title: 'Companies by classification',
+  dash.calc(`${K}ByClass`, { inputs: [SRC], static: true, title: 'Companies by classification',
     fn: (rows) => {
       const m = d3.rollup(rows, (v) => v.length, (r) => r.classification);
       return CLASS_ORDER.filter((k) => m.has(k)).map((k) => ({ label: k, n: m.get(k) }));
@@ -316,7 +324,7 @@ function hqCohort(K, SRC) {
   optCalc(`${K}EmccaOpts`, SRC, 'emcca', CA_ORDER);
   optCalc(`${K}SameOpts`, SRC, 'same_region', SAME_ORDER);
   optCalc(`${K}UpOpts`, SRC, 'up_country');
-  dash.calc(`${K}SiteOpts`, { inputs: [SRC],
+  dash.calc(`${K}SiteOpts`, { inputs: [SRC], static: true,
     title: 'Local authorities where these companies have an operating site',
     fn: (rows) => {
       const m = new Map();
@@ -374,47 +382,94 @@ function hqCohort(K, SRC) {
 }
 
 /* ---- a cohort seen by trading location ---------------------------------- */
+/* The underlying data is one row per company and authority, because that is
+   how an address list comes. The table is one row per COMPANY: a business
+   trading in six authorities is one row naming six, so counting scaleups
+   counts companies rather than addresses. Filter to an authority and each
+   company's figures narrow to that authority, because the grouping happens
+   after the filter. */
 function siteCohort(K, SRC) {
-  dash.calc(`${K}Stats`, { inputs: [SRC], title: 'Trading location totals',
+  function select(rows) {
+    const p = dash.params();
+    const q = (p[`${K}q`] || '').trim().toLowerCase();
+    return rows.filter((r) =>
+      (!p[`${K}la`] || r.la === p[`${K}la`])
+      && (!p[`${K}reg`] || r.site_region === p[`${K}reg`])
+      && (!p[`${K}ca`] || r.ca === p[`${K}ca`])
+      && (!p[`${K}based`] || r.based_here === p[`${K}based`])
+      && (!p[`${K}cls`] || r.classification === p[`${K}cls`])
+      && (!p[`${K}up`] || r.up_country === p[`${K}up`])
+      && (!q || r.company.toLowerCase().includes(q)
+        || (r.group_name || '').toLowerCase().includes(q)));
+  }
+
+  function byCompany(rows) {
+    const out = [];
+    d3.group(rows, (r) => r.chid).forEach((v) => {
+      const uniq = (f) => [...new Set(v.map((r) => r[f]).filter(Boolean))].sort(d3.ascending);
+      const las = uniq('la'), regs = uniq('site_region'), cas = uniq('ca');
+      const sum = (f) => {
+        let t = 0, any = false;
+        v.forEach((r) => {
+          if (r[f] !== '' && r[f] != null) { t += +r[f]; any = true; }
+        });
+        return any ? Math.round(t * 10) / 10 : '';
+      };
+      const a = v[0];
+      out.push({
+        chid: a.chid, company: a.company, group_name: a.group_name,
+        up_country: a.up_country, classification: a.classification,
+        scaling_year: a.scaling_year, hq_la: a.hq_la,
+        n_las: las.length,
+        la_label: las.length === 1 ? las[0] : `${las.length} authorities`,
+        las_text: las.join(', '),
+        site_region: regs.length === 1 ? regs[0] : (regs.length ? 'Both' : ''),
+        ca: cas.length === 1 ? cas[0] : (cas.length ? 'Both' : ''),
+        based_here: v.some((r) => r.based_here === 'Yes') ? 'Yes' : 'No',
+        sites: sum('sites'),
+        est_employees: sum('est_employees'),
+        est_turnover_m: sum('est_turnover_m')
+      });
+    });
+    return out;
+  }
+
+  dash.calc(`${K}Stats`, { inputs: [SRC], static: true, title: 'Trading location totals',
     fn: (rows) => [{
       firms: new Set(rows.map((r) => r.chid)).size,
       places: rows.length,
       employees: d3.sum(rows, (r) => (r.est_employees === '' ? 0 : +r.est_employees)),
       turnover: Math.round(d3.sum(rows, (r) => (r.est_turnover_m === '' ? 0 : +r.est_turnover_m)))
     }] });
-  dash.calc(`${K}ByLa`, { inputs: [SRC], title: 'Companies trading in each local authority',
+  dash.calc(`${K}ByLa`, { inputs: [SRC], static: true, title: 'Companies trading in each local authority',
     fn: (rows) => {
       const m = d3.rollup(rows, (v) => new Set(v.map((r) => r.chid)).size, (r) => r.la);
       return [...m.entries()].map(([k, n]) => ({ label: k, n }))
         .sort((a, b) => b.n - a.n || d3.ascending(a.label, b.label)).slice(0, 15);
     } });
+  dash.calc(`${K}Filtered`, { inputs: [SRC], title: 'Companies, as filtered on the page',
+    fn: (rows) => byCompany(select(rows)) });
 
-  dash.calc(`${K}Filtered`, { inputs: [SRC], title: 'Trading locations, as filtered on the page',
+  /* Every filter counts COMPANIES, not addresses, so the number beside an
+     option matches the number of rows choosing it produces. */
+  const firmOpts = (id, field, order) => dash.calc(id, { inputs: [SRC], title: 'Filter choices',
+    static: true,
     fn: (rows) => {
-      const p = dash.params();
-      const q = (p[`${K}q`] || '').trim().toLowerCase();
-      return rows.filter((r) =>
-        (!p[`${K}la`] || r.la === p[`${K}la`])
-        && (!p[`${K}reg`] || r.site_region === p[`${K}reg`])
-        && (!p[`${K}ca`] || r.ca === p[`${K}ca`])
-        && (!p[`${K}based`] || r.based_here === p[`${K}based`])
-        && (!p[`${K}cls`] || r.classification === p[`${K}cls`])
-        && (!p[`${K}up`] || r.up_country === p[`${K}up`])
-        && (!q || r.company.toLowerCase().includes(q)
-          || (r.group_name || '').toLowerCase().includes(q)));
+      const m = d3.rollup(rows, (v) => new Set(v.map((r) => r.chid)).size, (r) => r[field] || '');
+      const keys = [...m.keys()].filter((k) => k !== '');
+      keys.sort(order ? (a, b) => order.indexOf(a) - order.indexOf(b) : d3.ascending);
+      return keys.map((k) => ({ label: k, n: m.get(k) }));
     } });
-
-  optCalc(`${K}LaOpts`, SRC, 'la');
-  optCalc(`${K}RegionOpts`, SRC, 'site_region');
-  optCalc(`${K}CaOpts`, SRC, 'ca');
-  optCalc(`${K}BasedOpts`, SRC, 'based_here', YESNO);
-  optCalc(`${K}ClassOpts`, SRC, 'classification', CLASS_ORDER);
-  optCalc(`${K}UpOpts`, SRC, 'up_country');
+  firmOpts(`${K}LaOpts`, 'la');
+  firmOpts(`${K}RegionOpts`, 'site_region');
+  firmOpts(`${K}CaOpts`, 'ca');
+  firmOpts(`${K}BasedOpts`, 'based_here', YESNO);
+  firmOpts(`${K}ClassOpts`, 'classification', CLASS_ORDER);
+  firmOpts(`${K}UpOpts`, 'up_country');
 
   statNum(`${K}Firms`, `${K}Stats`, 'firms');
   statNum(`${K}Firms2`, `${K}Stats`, 'firms');
   statNum(`${K}Places`, `${K}Stats`, 'places');
-  statNum(`${K}Places2`, `${K}Stats`, 'places');
   statNum(`${K}Emp`, `${K}Stats`, 'employees');
   statNum(`${K}Turn`, `${K}Stats`, 'turnover');
   dash.draw(`${K}ByLa`, (el) => hbars(el, `${K}ByLa`, {
@@ -429,35 +484,28 @@ function siteCohort(K, SRC) {
   selectDraw(`${K}fUp`, `${K}UpOpts`, `${K}up`, 'Any ultimate parent country');
   searchDraw(`${K}Search`, `${K}q`);
   const blank = {};
-  ['la', 'reg', 'ca', 'based', 'cls', 'up', 'q'].forEach((s) => {
-    blank[`${K}${s}`] = null;
-  });
+  ['la', 'reg', 'ca', 'based', 'cls', 'up', 'q'].forEach((s) => { blank[`${K}${s}`] = null; });
   document.querySelectorAll(`#${K}-reset`).forEach((el) => {
     el.onclick = () => dash.setParams(blank);
   });
 
   const sortRef = { key: 'est_employees', dir: -1 };
-  rowsDraw(`${K}Rows`, `${K}Filtered`, sortRef, (r) => r.rowkey, (r) => [
-    [r.company, 'co'], [r.la, ''], [r.site_region || '-', ''], [r.ca || '-', ''],
-    [r.based_here, ''],
-    [r.sites || '-', 'num'], [n0(r.est_employees), 'num'], [n0(r.est_turnover_m), 'num'],
+  rowsDraw(`${K}Rows`, `${K}Filtered`, sortRef, (r) => r.chid, (r) => [
+    [r.company, 'co'], [r.la_label, 'sites', r.las_text],
+    [r.site_region || '-', ''], [r.ca || '-', ''], [r.based_here, ''],
+    [n0(r.sites), 'num'], [n0(r.est_employees), 'num'], [n0(r.est_turnover_m), 'num'],
     [r.classification, ''], [r.scaling_year || '-', 'num'],
     [r.hq_la || '-', ''], [r.up_country || '-', ''],
     [r.group_name || '-', 'grp']
-  ], SITE_LIMIT);
+  ]);
   wireSort(`${K}-list`, `${K}sort`, sortRef, `${K}Rows`);
 
   dash.draw(`${K}Shown`, (el) => {
     const d = dash.data(`${K}Filtered`);
+    const t = dash.data(`${K}Stats`);
     if (d.status !== 'ok') { el.textContent = '-'; return; }
-    const firms = new Set(d.data.map((r) => r.chid)).size;
-    const n = d.data.length;
-    el.textContent = `Showing ${nf(n)} trading locations, covering ${nf(firms)} `
-      + `${firms === 1 ? 'company' : 'companies'}.`
-      + (n > SITE_LIMIT
-        ? ` The table below lists the first ${nf(SITE_LIMIT)}; filter by local authority `
-          + 'to bring the whole of one area into view.'
-        : '');
+    const total = (t.status === 'ok' && t.data[0]) ? t.data[0].firms : 0;
+    el.textContent = `Showing ${nf(d.data.length)} of ${nf(total)} companies.`;
   });
 }
 

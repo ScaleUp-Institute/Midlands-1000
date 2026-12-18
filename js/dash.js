@@ -89,7 +89,7 @@
     mmSites: 'data/mmSites.csv'
   };
   var rowsOf = {}, calcs = {}, draws = {}, mounted = {};
-  var cache = {}, ready = false, failed = null, params = {};
+  var cache = {}, fixed = {}, ready = false, failed = null, params = {};
 
   function readParams() {
     var out = {};
@@ -115,17 +115,21 @@
     if (Object.prototype.hasOwnProperty.call(rowsOf, id)) {
       return { status: 'ok', data: rowsOf[id] };
     }
-    if (Object.prototype.hasOwnProperty.call(cache, id)) {
-      return { status: 'ok', data: cache[id] };
-    }
     var c = calcs[id];
     if (!c) return { status: 'error', error: 'no calc named ' + id };
+    /* A calc marked static reads no filter, so it is worked out once and kept
+       across filter changes. Without this, every keystroke re-rolled the whole
+       twenty-thousand-row trading table through six option lists. */
+    var store = c.static ? fixed : cache;
+    if (Object.prototype.hasOwnProperty.call(store, id)) {
+      return { status: 'ok', data: store[id] };
+    }
     try {
-      cache[id] = c.fn.apply(null, (c.inputs || []).map(function (n) { return rowsOf[n]; }));
+      store[id] = c.fn.apply(null, (c.inputs || []).map(function (n) { return rowsOf[n]; }));
     } catch (e) {
       return { status: 'error', error: String(e) };
     }
-    return { status: 'ok', data: cache[id] };
+    return { status: 'ok', data: store[id] };
   }
 
   function runDraw(name) {

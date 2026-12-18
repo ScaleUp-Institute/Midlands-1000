@@ -168,7 +168,7 @@
 <h2 class="tabhead">Large companies: where they trade</h2>
 <p class="note">Every large company on the trading-address list - 3,972 of them - placed in each Midlands local authority it trades in. This is a <b>wider population than the HQ tab</b>, which carries only the 1,059 that passed the 500-plus Midlands size test, so the counts on the two tabs are not meant to match. Use this tab to answer “who operates in my area”.</p>
 
-<p class="sub" data-read="" lang="en"><span data-draw="lsFirms2" data-source="lsStats">-</span> large companies have a Midlands trading address, across <span data-draw="lsPlaces2" data-source="lsStats">-</span> company-and-authority pairs.</p>
+<p class="sub" data-read="" lang="en"><span data-draw="lsFirms2" data-source="lsStats">-</span> large companies have a Midlands trading address.</p>
 
 <section id="ls-headline" data-embeddable="">
   <div class="cards">
@@ -180,7 +180,6 @@
     <div class="card">
       <div class="k">Trading locations</div>
       <div class="v" data-draw="lsPlaces" data-source="lsStats">-</div>
-      <div class="s">company and local authority pairs</div>
     </div>
     <div class="card">
       <div class="k">Midlands employees (est.)</div>
@@ -224,16 +223,16 @@
   </div>
   <p class="count"><span data-draw="lsShown" data-source="lsFiltered">-</span></p>
   <div class="tablewrap tall">
-    <table class="tbl" data-source="lsFiltered" data-row-key="rowkey">
+    <table class="tbl" data-source="lsFiltered" data-row-key="chid">
       <thead><tr>
         <th data-field="company" data-lssort="company">Company</th>
-        <th data-field="la" data-lssort="la">Local authority</th>
+        <th data-field="la_label" data-lssort="n_las">Trading authorities</th>
         <th data-field="site_region" data-lssort="site_region">Region</th>
         <th data-field="ca" data-lssort="ca">Combined authority</th>
         <th data-field="based_here" data-lssort="based_here">Based here</th>
         <th data-field="sites" data-lssort="sites" class="num">Sites</th>
-        <th data-field="est_employees" data-lssort="est_employees" class="num">Employees here (est.)</th>
-        <th data-field="est_turnover_m" data-lssort="est_turnover_m" class="num">Turnover £m here (est.)</th>
+        <th data-field="est_employees" data-lssort="est_employees" class="num">Midlands employees (est.)</th>
+        <th data-field="est_turnover_m" data-lssort="est_turnover_m" class="num">Midlands turnover £m (est.)</th>
         <th data-field="classification" data-lssort="classification">Classification</th>
         <th data-field="scaling_year" data-lssort="scaling_year" class="num">Last scaled</th>
         <th data-field="hq_la" data-lssort="hq_la">HQ local authority</th>
@@ -247,24 +246,22 @@
 
 <details class="block defs">
   <summary>Definition</summary>
-  <p>One row is one company in one Midlands local authority. A company that trades in six
-    authorities has six rows, so the row count and the company count differ: the cards above give
-    both. <em>Sites</em> is how many separate addresses the company has in that authority, and
-    <em>Employees here</em> and <em>Turnover here</em> are address-level estimates summed across
-    them. They are estimates, not filed figures, and a blank means no figure is recorded rather
-    than none. <em>Based here</em> says whether this authority is also the one the company's own
-    head office or registered address falls in.</p>
+  <p>One row is one company. <em>Trading authorities</em> names the Midlands authority it trades
+    in, or how many where there is more than one - hover to see them all. Filtering to a single
+    authority narrows every figure on the row to that authority, so a count of scaleups here is a
+    count of companies rather than of addresses. <em>Sites</em> is how many separate addresses it
+    has in them, and <em>Midlands employees</em> and <em>Midlands turnover</em> are address-level
+    estimates summed across those addresses. They are estimates, not filed figures, and a blank
+    means no figure is recorded rather than none. <em>Based here</em> says whether one of those
+    authorities is also the one its own head office or registered address falls in.</p>
   <p>This tab covers the whole trading-address list, not the 500-plus cohort: 3,972 companies, of which 3,296 have a Midlands trading address. Every one has been put through the same scaling test on its own filed accounts, so the classification and last-scaled columns mean exactly what they do on the HQ tab. 1,859 of them trade somewhere in the West Midlands Combined Authority area and 1,529 in the East Midlands Combined Authority area, against 283 and 220 <em>based</em> in those areas on the HQ tab - which is the point of reading the two together. Parents and subsidiaries both appear here; the HQ tab removes the duplicates, this one does not.</p>
-  <p>Only Midlands authorities are listed; these companies trade elsewhere in the UK too.
-    Where the unfiltered view runs past two thousand rows the table shows the first two thousand,
-    because a browser takes about ten seconds to lay out more than that; filtering to one authority
-    always brings the whole of that area into view.</p>
+  <p>Only Midlands authorities are listed; these companies trade elsewhere in the UK too.</p>
 </details>
 </section>
 
 <section id="midmarket" class="tabsec" hidden="">
 <h2 class="tabhead">Mid-market companies: where they are based</h2>
-<p class="note"><b>Selection criteria:</b> at least 10 employees <em>or</em> £10m turnover, and at most 500 employees. <b>Selection method:</b> a top slice, ranked on three-year average annual growth rate measured by employees, by turnover, or by both. Companies our test placed in <em>No qualifying growth</em> or <em>Insufficient data</em> have been removed.</p>
+<p class="note"><b>Selection criteria:</b> 10 to 499 employees <em>and</em> £10m or more of turnover. <b>Selection method:</b> a top slice, ranked on three-year average annual growth rate measured by employees, by turnover, or by both. Companies our test placed in <em>No qualifying growth</em> or <em>Insufficient data</em> have been removed.</p>
 
 <p class="sub" data-read="" lang="en">All <span data-draw="mmTotal3" data-source="mmTotal">-</span> mid-market companies carry a measured scaling date, and <span data-draw="mmScaleups2" data-source="mmScaleups">-</span> clear the 20% a year scaleup test.</p>
 
@@ -367,8 +364,8 @@
 
 <details class="block defs">
   <summary>Definition</summary>
-  <p><b>Selection criteria:</b> a minimum of 10 employees <em>or</em> £10m turnover, and a maximum
-    of 500 employees. <b>Selection method:</b> a top slice, ranked on three-year average annual
+  <p><b>Selection criteria:</b> 10 to 499 employees <em>and</em> £10m or more of turnover -
+    every company here meets both. <b>Selection method:</b> a top slice, ranked on three-year annual
     growth rate measured by employees, by turnover, or by both. This cohort had already been
     selected for growth before we measured it, so read the two cohorts separately: the share
     clearing the test here is not comparable with the 500+ figure.</p>
@@ -383,7 +380,7 @@
 <h2 class="tabhead">Mid-market companies: where they trade</h2>
 <p class="note">Every mid-market company on the trading-address list - 2,072 of them - placed in each Midlands local authority it trades in. This is a <b>wider population than the HQ tab</b>, which carries only the 768 that survived de-duplication and carried a measured growth date, so the counts on the two tabs are not meant to match.</p>
 
-<p class="sub" data-read="" lang="en"><span data-draw="msFirms2" data-source="msStats">-</span> mid-market companies have a Midlands trading address, across <span data-draw="msPlaces2" data-source="msStats">-</span> company-and-authority pairs.</p>
+<p class="sub" data-read="" lang="en"><span data-draw="msFirms2" data-source="msStats">-</span> mid-market companies have a Midlands trading address.</p>
 
 <section id="ms-headline" data-embeddable="">
   <div class="cards">
@@ -395,7 +392,6 @@
     <div class="card">
       <div class="k">Trading locations</div>
       <div class="v" data-draw="msPlaces" data-source="msStats">-</div>
-      <div class="s">company and local authority pairs</div>
     </div>
     <div class="card">
       <div class="k">Midlands employees (est.)</div>
@@ -439,16 +435,16 @@
   </div>
   <p class="count"><span data-draw="msShown" data-source="msFiltered">-</span></p>
   <div class="tablewrap tall">
-    <table class="tbl" data-source="msFiltered" data-row-key="rowkey">
+    <table class="tbl" data-source="msFiltered" data-row-key="chid">
       <thead><tr>
         <th data-field="company" data-mssort="company">Company</th>
-        <th data-field="la" data-mssort="la">Local authority</th>
+        <th data-field="la_label" data-mssort="n_las">Trading authorities</th>
         <th data-field="site_region" data-mssort="site_region">Region</th>
         <th data-field="ca" data-mssort="ca">Combined authority</th>
         <th data-field="based_here" data-mssort="based_here">Based here</th>
         <th data-field="sites" data-mssort="sites" class="num">Sites</th>
-        <th data-field="est_employees" data-mssort="est_employees" class="num">Employees here (est.)</th>
-        <th data-field="est_turnover_m" data-mssort="est_turnover_m" class="num">Turnover £m here (est.)</th>
+        <th data-field="est_employees" data-mssort="est_employees" class="num">Midlands employees (est.)</th>
+        <th data-field="est_turnover_m" data-mssort="est_turnover_m" class="num">Midlands turnover £m (est.)</th>
         <th data-field="classification" data-mssort="classification">Classification</th>
         <th data-field="scaling_year" data-mssort="scaling_year" class="num">Last scaled</th>
         <th data-field="hq_la" data-mssort="hq_la">HQ local authority</th>
@@ -462,25 +458,23 @@
 
 <details class="block defs">
   <summary>Definition</summary>
-  <p>One row is one company in one Midlands local authority. A company that trades in six
-    authorities has six rows, so the row count and the company count differ: the cards above give
-    both. <em>Sites</em> is how many separate addresses the company has in that authority, and
-    <em>Employees here</em> and <em>Turnover here</em> are address-level estimates summed across
-    them. They are estimates, not filed figures, and a blank means no figure is recorded rather
-    than none. <em>Based here</em> says whether this authority is also the one the company's own
-    head office or registered address falls in.</p>
+  <p>One row is one company. <em>Trading authorities</em> names the Midlands authority it trades
+    in, or how many where there is more than one - hover to see them all. Filtering to a single
+    authority narrows every figure on the row to that authority, so a count of scaleups here is a
+    count of companies rather than of addresses. <em>Sites</em> is how many separate addresses it
+    has in them, and <em>Midlands employees</em> and <em>Midlands turnover</em> are address-level
+    estimates summed across those addresses. They are estimates, not filed figures, and a blank
+    means no figure is recorded rather than none. <em>Based here</em> says whether one of those
+    authorities is also the one its own head office or registered address falls in.</p>
   <p>This tab covers the whole trading-address list, not the 768 on the HQ tab: 2,072 companies, of which 1,571 have a Midlands trading address. Every one has been put through the same scaling test on its own filed accounts. 953 of them trade somewhere in the West Midlands Combined Authority area and 574 in the East Midlands Combined Authority area. Roughly half the rows come from recorded trading addresses with no employment or turnover estimate attached, so those cells are blank rather than zero.</p>
-  <p>Only Midlands authorities are listed; these companies trade elsewhere in the UK too.
-    Where the unfiltered view runs past two thousand rows the table shows the first two thousand,
-    because a browser takes about ten seconds to lay out more than that; filtering to one authority
-    always brings the whole of that area into view.</p>
+  <p>Only Midlands authorities are listed; these companies trade elsewhere in the UK too.</p>
 </details>
 </section>
 
 </div>
 
 <script src="js/gate.js?v=1cbfddef"></script>
-<script src="js/dash.js?v=3eb87ed6"></script>
-<script src="js/app.js?v=bd370346"></script>
+<script src="js/dash.js?v=e09c5504"></script>
+<script src="js/app.js?v=fa89c6c3"></script>
 </body>
 </html>
