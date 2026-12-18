@@ -119,6 +119,8 @@
       <select class="dash-select" id="lg-emcca" data-draw="lgfEmcca" data-source="lgEmccaOpts"></select></div>
     <div class="fgroup"><label for="lg-class">Classification</label>
       <select class="dash-select" id="lg-class" data-draw="lgfClass" data-source="lgClassOpts"></select></div>
+    <div class="fgroup"><label for="lg-now">Status now</label>
+      <select class="dash-select" id="lg-now" data-draw="lgfNow" data-source="lgNowOpts"></select></div>
     <div class="fgroup"><label for="lg-up">Ultimate parent country</label>
       <select class="dash-select" id="lg-up" data-draw="lgfUp" data-source="lgUpOpts"></select></div>
     <div class="fgroup"><label for="lg-q">Search</label>
@@ -141,6 +143,8 @@
         <th data-field="classification" data-lgsort="classification">Classification</th>
         <th data-field="scaling_year" data-lgsort="scaling_year" class="num">Last scaled</th>
         <th data-field="qualified_on" data-lgsort="qualified_on">On</th>
+        <th data-field="status_now" data-lgsort="status_now">Status now</th>
+        <th data-field="growth_now_pct" data-lgsort="growth_now_pct" class="num">Growth now %/yr</th>
         <th data-field="employees" data-lgsort="employees" class="num">Employees (accounts)</th>
         <th data-field="turnover_m" data-lgsort="turnover_m" class="num">Turnover £m (accounts)</th>
         <th data-field="latest_fy" data-lgsort="latest_fy" class="num">Latest FY</th>
@@ -157,6 +161,13 @@
   <p><b>Selection criterion:</b> more than 500 Midlands employees. <b>Selection method:</b> all
     companies. There is no ranking or top slice - every company meeting the size test is here.</p>
   <p>A company is a <b>scaleup</b> if, over a three-year window, it averaged at least 20% a year growth in turnover or headcount, having had at least 10 employees at the window start. <b>Scaling (10-20%)</b> is the same test at 10%. <em>Last scaled</em> is the most recent window the company cleared, recomputed from its own filed accounts rather than taken from a supplied label.</p>
+  <p><b>Classification</b> says whether a company has <em>ever</em> cleared the test, and
+    <em>Last scaled</em> says when. <b>Status now</b> asks the other question: what the most
+    recent three years of accounts say on their own, measured by exactly the same rules. A
+    company that averaged 20% a year into 2021 and has grown 12% a year since is a scaleup
+    by the first measure and a scaling company by the second, and <em>Growth now</em> gives
+    the rate. On this list 494 companies have cleared the 20% test at some point, but only 162 still clear it on their latest three years: 114 are now in the 10-20% band, 200 below 10%, and 18 cannot be measured because their filings do not give a usable recent pair. Count who <em>has</em> scaled with Classification; count who
+    <em>is</em> scaling with Status now.</p>
   <p>The headcount the selection used is the figure in the filed accounts, which covers the whole
     company wherever it trades, not only its Midlands sites. Where a company employs 500 nationally
     but fewer than that here, it is still in this list. The <b>trading locations</b> tab gives the
@@ -215,6 +226,8 @@
       <select class="dash-select" id="ls-based" data-draw="lsfBased" data-source="lsBasedOpts"></select></div>
     <div class="fgroup"><label for="ls-class">Classification</label>
       <select class="dash-select" id="ls-class" data-draw="lsfClass" data-source="lsClassOpts"></select></div>
+    <div class="fgroup"><label for="ls-now">Status now</label>
+      <select class="dash-select" id="ls-now" data-draw="lsfNow" data-source="lsNowOpts"></select></div>
     <div class="fgroup"><label for="ls-up">Ultimate parent country</label>
       <select class="dash-select" id="ls-up" data-draw="lsfUp" data-source="lsUpOpts"></select></div>
     <div class="fgroup"><label for="ls-q">Search</label>
@@ -235,6 +248,8 @@
         <th data-field="est_turnover_m" data-lssort="est_turnover_m" class="num">Midlands turnover £m (est.)</th>
         <th data-field="classification" data-lssort="classification">Classification</th>
         <th data-field="scaling_year" data-lssort="scaling_year" class="num">Last scaled</th>
+        <th data-field="status_now" data-lssort="status_now">Status now</th>
+        <th data-field="growth_now_pct" data-lssort="growth_now_pct" class="num">Growth now %/yr</th>
         <th data-field="hq_la" data-lssort="hq_la">HQ local authority</th>
         <th data-field="up_country" data-lssort="up_country">Ultimate parent country</th>
         <th data-field="group_name" data-lssort="group_name">Group</th>
@@ -255,6 +270,13 @@
     means no figure is recorded rather than none. <em>Based here</em> says whether one of those
     authorities is also the one its own head office or registered address falls in.</p>
   <p>This tab covers the whole trading-address list, not the 500-plus cohort: 3,972 companies, of which 3,296 have a Midlands trading address. Every one has been put through the same scaling test on its own filed accounts, so the classification and last-scaled columns mean exactly what they do on the HQ tab. 1,859 of them trade somewhere in the West Midlands Combined Authority area and 1,529 in the East Midlands Combined Authority area, against 283 and 220 <em>based</em> in those areas on the HQ tab - which is the point of reading the two together. Parents and subsidiaries both appear here; the HQ tab removes the duplicates, this one does not.</p>
+  <p><b>Classification</b> says whether a company has <em>ever</em> cleared the test, and
+    <em>Last scaled</em> says when. <b>Status now</b> asks the other question: what the most
+    recent three years of accounts say on their own, measured by exactly the same rules. A
+    company that averaged 20% a year into 2021 and has grown 12% a year since is a scaleup
+    by the first measure and a scaling company by the second, and <em>Growth now</em> gives
+    the rate. Of the 1,398 companies here that have cleared the 20% test at some point, 435 still clear it on their latest three years. Count who <em>has</em> scaled with Classification; count who
+    <em>is</em> scaling with Status now.</p>
   <p>Only Midlands authorities are listed; these companies trade elsewhere in the UK too.</p>
 </details>
 </section>
@@ -329,6 +351,8 @@
       <select class="dash-select" id="mm-emcca" data-draw="mmfEmcca" data-source="mmEmccaOpts"></select></div>
     <div class="fgroup"><label for="mm-class">Classification</label>
       <select class="dash-select" id="mm-class" data-draw="mmfClass" data-source="mmClassOpts"></select></div>
+    <div class="fgroup"><label for="mm-now">Status now</label>
+      <select class="dash-select" id="mm-now" data-draw="mmfNow" data-source="mmNowOpts"></select></div>
     <div class="fgroup"><label for="mm-up">Ultimate parent country</label>
       <select class="dash-select" id="mm-up" data-draw="mmfUp" data-source="mmUpOpts"></select></div>
     <div class="fgroup"><label for="mm-q">Search</label>
@@ -351,6 +375,8 @@
         <th data-field="classification" data-mmsort="classification">Classification</th>
         <th data-field="scaling_year" data-mmsort="scaling_year" class="num">Last scaled</th>
         <th data-field="qualified_on" data-mmsort="qualified_on">On</th>
+        <th data-field="status_now" data-mmsort="status_now">Status now</th>
+        <th data-field="growth_now_pct" data-mmsort="growth_now_pct" class="num">Growth now %/yr</th>
         <th data-field="employees" data-mmsort="employees" class="num">Employees (accounts)</th>
         <th data-field="turnover_m" data-mmsort="turnover_m" class="num">Turnover £m (accounts)</th>
         <th data-field="latest_fy" data-mmsort="latest_fy" class="num">Latest FY</th>
@@ -370,6 +396,13 @@
     selected for growth before we measured it, so read the two cohorts separately: the share
     clearing the test here is not comparable with the 500+ figure.</p>
   <p>A company is a <b>scaleup</b> if, over a three-year window, it averaged at least 20% a year growth in turnover or headcount, having had at least 10 employees at the window start. <b>Scaling (10-20%)</b> is the same test at 10%. <em>Last scaled</em> is the most recent window the company cleared, recomputed from its own filed accounts rather than taken from a supplied label.</p>
+  <p><b>Classification</b> says whether a company has <em>ever</em> cleared the test, and
+    <em>Last scaled</em> says when. <b>Status now</b> asks the other question: what the most
+    recent three years of accounts say on their own, measured by exactly the same rules. A
+    company that averaged 20% a year into 2021 and has grown 12% a year since is a scaleup
+    by the first measure and a scaling company by the second, and <em>Growth now</em> gives
+    the rate. In this cohort 527 companies have cleared the 20% test at some point, but only 283 still clear it on their latest three years: 208 are now in the 10-20% band, 12 below 10%, and 24 cannot be measured. Count who <em>has</em> scaled with Classification; count who
+    <em>is</em> scaling with Status now.</p>
   <p>Companies our test placed in <em>No qualifying growth</em> or <em>Insufficient data</em> have
     been removed, taking the cohort from 848 to 768, so every company here carries a measured
     date.</p>
@@ -427,6 +460,8 @@
       <select class="dash-select" id="ms-based" data-draw="msfBased" data-source="msBasedOpts"></select></div>
     <div class="fgroup"><label for="ms-class">Classification</label>
       <select class="dash-select" id="ms-class" data-draw="msfClass" data-source="msClassOpts"></select></div>
+    <div class="fgroup"><label for="ms-now">Status now</label>
+      <select class="dash-select" id="ms-now" data-draw="msfNow" data-source="msNowOpts"></select></div>
     <div class="fgroup"><label for="ms-up">Ultimate parent country</label>
       <select class="dash-select" id="ms-up" data-draw="msfUp" data-source="msUpOpts"></select></div>
     <div class="fgroup"><label for="ms-q">Search</label>
@@ -447,6 +482,8 @@
         <th data-field="est_turnover_m" data-mssort="est_turnover_m" class="num">Midlands turnover £m (est.)</th>
         <th data-field="classification" data-mssort="classification">Classification</th>
         <th data-field="scaling_year" data-mssort="scaling_year" class="num">Last scaled</th>
+        <th data-field="status_now" data-mssort="status_now">Status now</th>
+        <th data-field="growth_now_pct" data-mssort="growth_now_pct" class="num">Growth now %/yr</th>
         <th data-field="hq_la" data-mssort="hq_la">HQ local authority</th>
         <th data-field="up_country" data-mssort="up_country">Ultimate parent country</th>
         <th data-field="group_name" data-mssort="group_name">Group</th>
@@ -467,6 +504,13 @@
     means no figure is recorded rather than none. <em>Based here</em> says whether one of those
     authorities is also the one its own head office or registered address falls in.</p>
   <p>This tab covers the whole trading-address list, not the 768 on the HQ tab: 2,072 companies, of which 1,571 have a Midlands trading address. Every one has been put through the same scaling test on its own filed accounts. 953 of them trade somewhere in the West Midlands Combined Authority area and 574 in the East Midlands Combined Authority area. Roughly half the rows come from recorded trading addresses with no employment or turnover estimate attached, so those cells are blank rather than zero.</p>
+  <p><b>Classification</b> says whether a company has <em>ever</em> cleared the test, and
+    <em>Last scaled</em> says when. <b>Status now</b> asks the other question: what the most
+    recent three years of accounts say on their own, measured by exactly the same rules. A
+    company that averaged 20% a year into 2021 and has grown 12% a year since is a scaleup
+    by the first measure and a scaling company by the second, and <em>Growth now</em> gives
+    the rate. Of the 1,007 companies here that have cleared the 20% test at some point, 524 still clear it on their latest three years. Count who <em>has</em> scaled with Classification; count who
+    <em>is</em> scaling with Status now.</p>
   <p>Only Midlands authorities are listed; these companies trade elsewhere in the UK too.</p>
 </details>
 </section>
@@ -475,6 +519,6 @@
 
 <script src="js/gate.js?v=1cbfddef"></script>
 <script src="js/dash.js?v=e09c5504"></script>
-<script src="js/app.js?v=fa89c6c3"></script>
+<script src="js/app.js?v=dcc3a06a"></script>
 </body>
 </html>

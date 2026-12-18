@@ -6,8 +6,13 @@ const CLASS_ORDER = ['Scaleup (>=20%)', 'Scaling (10-20%)', 'No qualifying growt
 const CA_ORDER = ['Based there', 'Has a site', 'No'];
 const SAME_ORDER = ['TRUE', 'FALSE'];
 const YESNO = ['Yes', 'No'];
+/* What the most recent three years of accounts say, as opposed to whether the
+   company ever cleared the test. A business that scaled into 2021 and has
+   grown 12% a year since is a scaleup by the first measure and a scaling
+   company by the second. */
+const NOW_ORDER = ['Scaleup (>=20%)', 'Scaling (10-20%)', 'Below 10%', 'Not measurable'];
 const NUMERIC = new Set(['employees', 'turnover_m', 'scaling_year', 'latest_fy', 'mid_sites',
-  'est_employees', 'est_turnover_m', 'sites', 'n_las']);
+  'est_employees', 'est_turnover_m', 'sites', 'n_las', 'growth_now_pct']);
 
 const nf = d3.format(',');
 /* True when the element sits in a tab that is not currently shown. */
@@ -311,6 +316,7 @@ function hqCohort(K, SRC) {
         && (!p[`${K}em`] || r.emcca === p[`${K}em`])
         && (!p[`${K}sm`] || r.same_region === p[`${K}sm`])
         && (!p[`${K}site`] || (r.operating_las || '').split(', ').includes(p[`${K}site`]))
+        && (!p[`${K}now`] || r.status_now === p[`${K}now`])
         && (!p[`${K}up`] || r.up_country === p[`${K}up`])
         && (!q || r.company.toLowerCase().includes(q)
           || (r.group_name || '').toLowerCase().includes(q)));
@@ -323,6 +329,7 @@ function hqCohort(K, SRC) {
   optCalc(`${K}WmcaOpts`, SRC, 'wmca', CA_ORDER);
   optCalc(`${K}EmccaOpts`, SRC, 'emcca', CA_ORDER);
   optCalc(`${K}SameOpts`, SRC, 'same_region', SAME_ORDER);
+  optCalc(`${K}NowOpts`, SRC, 'status_now', NOW_ORDER);
   optCalc(`${K}UpOpts`, SRC, 'up_country');
   dash.calc(`${K}SiteOpts`, { inputs: [SRC], static: true,
     title: 'Local authorities where these companies have an operating site',
@@ -349,10 +356,11 @@ function hqCohort(K, SRC) {
   selectDraw(`${K}fWmca`, `${K}WmcaOpts`, `${K}wm`, 'Any West Midlands CA status');
   selectDraw(`${K}fEmcca`, `${K}EmccaOpts`, `${K}em`, 'Any East Midlands CA status');
   selectDraw(`${K}fClass`, `${K}ClassOpts`, `${K}cls`, 'All classifications');
+  selectDraw(`${K}fNow`, `${K}NowOpts`, `${K}now`, 'Any current status');
   selectDraw(`${K}fUp`, `${K}UpOpts`, `${K}up`, 'Any ultimate parent country');
   searchDraw(`${K}Search`, `${K}q`);
   const blank = {};
-  ['cls', 'reg', 'cty', 'la', 'wm', 'em', 'sm', 'site', 'up', 'q'].forEach((s) => {
+  ['cls', 'reg', 'cty', 'la', 'wm', 'em', 'sm', 'site', 'now', 'up', 'q'].forEach((s) => {
     blank[`${K}${s}`] = null;
   });
   document.querySelectorAll(`#${K}-reset`).forEach((el) => {
@@ -367,6 +375,7 @@ function hqCohort(K, SRC) {
     [r.mid_sites || '-', 'num', r.operating_las || ''],
     [r.wmca, ''], [r.emcca, ''], [r.classification, ''],
     [r.scaling_year || '-', 'num'], [r.qualified_on || '-', ''],
+    [r.status_now || '-', ''], [n0(r.growth_now_pct), 'num'],
     [n0(r.employees), 'num'], [n0(r.turnover_m), 'num'],
     [r.latest_fy || '-', 'num'], [r.up_country || '-', ''],
     [r.group_name || '-', 'grp']
@@ -398,6 +407,7 @@ function siteCohort(K, SRC) {
       && (!p[`${K}ca`] || r.ca === p[`${K}ca`])
       && (!p[`${K}based`] || r.based_here === p[`${K}based`])
       && (!p[`${K}cls`] || r.classification === p[`${K}cls`])
+      && (!p[`${K}now`] || r.status_now === p[`${K}now`])
       && (!p[`${K}up`] || r.up_country === p[`${K}up`])
       && (!q || r.company.toLowerCase().includes(q)
         || (r.group_name || '').toLowerCase().includes(q)));
@@ -420,6 +430,7 @@ function siteCohort(K, SRC) {
         chid: a.chid, company: a.company, group_name: a.group_name,
         up_country: a.up_country, classification: a.classification,
         scaling_year: a.scaling_year, hq_la: a.hq_la,
+        status_now: a.status_now, growth_now_pct: a.growth_now_pct,
         n_las: las.length,
         la_label: las.length === 1 ? las[0] : `${las.length} authorities`,
         las_text: las.join(', '),
@@ -465,6 +476,7 @@ function siteCohort(K, SRC) {
   firmOpts(`${K}CaOpts`, 'ca');
   firmOpts(`${K}BasedOpts`, 'based_here', YESNO);
   firmOpts(`${K}ClassOpts`, 'classification', CLASS_ORDER);
+  firmOpts(`${K}NowOpts`, 'status_now', NOW_ORDER);
   firmOpts(`${K}UpOpts`, 'up_country');
 
   statNum(`${K}Firms`, `${K}Stats`, 'firms');
@@ -481,10 +493,13 @@ function siteCohort(K, SRC) {
   selectDraw(`${K}fCa`, `${K}CaOpts`, `${K}ca`, 'Any combined authority');
   selectDraw(`${K}fBased`, `${K}BasedOpts`, `${K}based`, 'Based here or not');
   selectDraw(`${K}fClass`, `${K}ClassOpts`, `${K}cls`, 'All classifications');
+  selectDraw(`${K}fNow`, `${K}NowOpts`, `${K}now`, 'Any current status');
   selectDraw(`${K}fUp`, `${K}UpOpts`, `${K}up`, 'Any ultimate parent country');
   searchDraw(`${K}Search`, `${K}q`);
   const blank = {};
-  ['la', 'reg', 'ca', 'based', 'cls', 'up', 'q'].forEach((s) => { blank[`${K}${s}`] = null; });
+  ['la', 'reg', 'ca', 'based', 'cls', 'now', 'up', 'q'].forEach((s) => {
+    blank[`${K}${s}`] = null;
+  });
   document.querySelectorAll(`#${K}-reset`).forEach((el) => {
     el.onclick = () => dash.setParams(blank);
   });
@@ -495,6 +510,7 @@ function siteCohort(K, SRC) {
     [r.site_region || '-', ''], [r.ca || '-', ''], [r.based_here, ''],
     [n0(r.sites), 'num'], [n0(r.est_employees), 'num'], [n0(r.est_turnover_m), 'num'],
     [r.classification, ''], [r.scaling_year || '-', 'num'],
+    [r.status_now || '-', ''], [n0(r.growth_now_pct), 'num'],
     [r.hq_la || '-', ''], [r.up_country || '-', ''],
     [r.group_name || '-', 'grp']
   ]);
