@@ -369,7 +369,7 @@ function hqCohort(K, SRC) {
 
   const sortRef = { key: 'employees', dir: -1 };
   rowsDraw(`${K}Rows`, `${K}Filtered`, sortRef, (r) => r.chid, (r) => [
-    [r.company, 'co'], [r.region || '-', ''], [r.county || '-', ''],
+    [r.company, 'co'], [r.chid, 'num'], [r.region || '-', ''], [r.county || '-', ''],
     [r.local_authority || '-', ''], [r.main_op_region || '-', ''],
     [r.same_region || '-', ''],
     [r.mid_sites || '-', 'num', r.operating_las || ''],
@@ -508,7 +508,7 @@ function siteCohort(K, SRC) {
 
   const sortRef = { key: 'est_employees', dir: -1 };
   rowsDraw(`${K}Rows`, `${K}Filtered`, sortRef, (r) => r.chid, (r) => [
-    [r.company, 'co'], [r.la_label, 'sites', r.las_text],
+    [r.company, 'co'], [r.chid, 'num'], [r.la_label, 'sites', r.las_text],
     [r.site_region || '-', ''], [r.ca || '-', ''],
     [r.main_op_region || '-', ''], [r.same_region || '-', ''], [r.based_here, ''],
     [n0(r.sites), 'num'], [n0(r.est_employees), 'num'], [n0(r.est_turnover_m), 'num'],
